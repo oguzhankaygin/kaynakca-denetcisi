@@ -102,3 +102,13 @@ class ManifestTests(unittest.TestCase):
         sw = (docs / "sw.js").read_text(encoding="utf-8")
         for name in ("manifest.webmanifest", "ikon.svg", "ikon-192.png", "ikon-512.png"):
             self.assertIn(f'"./{name}"', sw)
+
+
+class DownloadNoticeTests(unittest.TestCase):
+    def test_first_audit_download_size_is_announced(self):
+        docs = ROOT / "docs"
+        index = (docs / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="indirme"', index)
+        self.assertIn('aria-describedby="indirme"', index)
+        self.assertIn("5,5 MB", index)
+        self.assertIn("5,5 MB", (docs / "pages.js").read_text(encoding="utf-8"))

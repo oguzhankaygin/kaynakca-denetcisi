@@ -9,7 +9,7 @@ let markdown;
 
 async function loadBrowserPython(progress) {
   if (browserPython) return browserPython;
-  progress("İlk kullanım için Python (Pyodide) yükleniyor…");
+  progress("İlk kullanım için Python (Pyodide, yaklaşık 5,5 MB) yükleniyor…");
   if (typeof globalThis.loadPyodide !== "function") {
     await new Promise((resolve, reject) => {
       const script = document.createElement("script");

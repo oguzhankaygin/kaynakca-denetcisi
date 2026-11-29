@@ -6,7 +6,7 @@ Komut satırı ve yerel web arayüzü için Python 3.10 veya üstü yeterlidir. 
 
 ## Tarayıcıda kullan
 
-[Kaynakça Denetçisi’ni aç](https://oguzhankaygin.github.io/kaynakca-denetcisi/). Araç ücretsizdir ve kurulum gerektirmez. Kaynakçayı yapıştırıp **Denetle**’ye basın. İlk denetimde tarayıcı [Pyodide 0.27.7’yi jsDelivr’dan](https://pyodide.org/en/0.27.7/usage/downloading-and-deploying.html) yükler ve aynı Python paketini çalıştırır. Raporu Markdown olarak indirebilir veya yazdırabilirsiniz.
+[Kaynakça Denetçisi’ni aç](https://oguzhankaygin.github.io/kaynakca-denetcisi/). Araç ücretsizdir ve kurulum gerektirmez. Kaynakçayı yapıştırıp **Denetle**’ye basın. İlk denetimde tarayıcı [Pyodide 0.27.7’yi jsDelivr’dan](https://pyodide.org/en/0.27.7/usage/downloading-and-deploying.html) yükler (yaklaşık 5,5 MB, yalnızca bir kez indirilir) ve aynı Python paketini çalıştırır. Raporu Markdown olarak indirebilir veya yazdırabilirsiniz.
 
 Telefonda tarayıcı menüsündeki **Ana ekrana ekle** (iPhone’da Paylaş → Ana Ekrana Ekle) seçeneğiyle uygulama gibi açabilirsiniz; ilk denetimden sonra internetsiz de çalışır.
 
