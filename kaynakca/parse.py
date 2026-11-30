@@ -14,7 +14,9 @@ YEAR = r"(?:1[0-9]{3}|2[0-9]{3})"
 NUMBER = re.compile(r"^\s*(?:\[(\d+)\]|(\d+)\.)\s*")
 BULLET = re.compile(r"^\s*[-*•–]\s+")
 DOI = re.compile(r"10\.\d{4,9}/[^\s<>\"?#]+", re.I)
-URL = re.compile(r"https?://[^\s<>\"\]\}\)]+", re.I)
+# Dengeli parantezler bağlantının parçasıdır (ör. doi.org/10.1016/S0140-6736(97)11096-0);
+# eşi olmayan kapanış parantezi ise çevre metne aittir.
+URL = re.compile(r"https?://(?:[^\s<>\"\]\}\)\(]|\([^\s<>\"()]*\))+", re.I)
 ACCESS = re.compile(
     r"(?:erişim(?: tarihi)?|accessed|retrieved)\s*[:.,]?\s*"
     r"(\d{4}-\d{2}-\d{2}|\d{1,2}[./-]\d{1,2}[./-]\d{4}|"

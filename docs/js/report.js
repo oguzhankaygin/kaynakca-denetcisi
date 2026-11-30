@@ -1,13 +1,13 @@
-import {compareResponses} from "./crossref.js";
+import {compareResponses, doiUrl, RETRACTION_NOTICE} from "./crossref.js";
 import {normalize, parse} from "./parse.js";
 import {audit, majority} from "./rules.js";
 
 export const NOTICE = "Biçim denetimi ve DOI meta verisi karşılaştırması kaynak gerçekliğini kanıtlamaz.";
 
-function quote(value, keepSlash = false) {
+function quote(value) {
   const encoded = encodeURIComponent(value).replace(/[!'()*]/gu, char =>
     "%" + char.charCodeAt(0).toString(16).toUpperCase());
-  return keepSlash ? encoded.replace(/%2F/gu, "/") : encoded.replace(/%20/gu, "+");
+  return encoded.replace(/%20/gu, "+");
 }
 
 export function links(ref) {
@@ -16,7 +16,7 @@ export function links(ref) {
     "Google Scholar": "https://scholar.google.com/scholar?q=" + query,
     "Crossref": "https://search.crossref.org/?q=" + query,
   };
-  if (ref.doi) result.DOI = "https://doi.org/" + quote(ref.doi, true);
+  if (ref.doi) result.DOI = doiUrl(ref.doi);
   const language = normalize(ref.language);
   const sample = [ref.title, ref.source, ref.author_text].join(" ");
   if (["tr", "tr tr", "tur", "turkish", "türkçe"].includes(language) ||
@@ -40,7 +40,7 @@ export function build(text, {bibtex = false, document = null, responses = null, 
   }
   const results = responses === null ? new Map() : compareResponses(refs, responses);
   return {
-    notice: NOTICE,
+    notice: NOTICE + (responses !== null ? "\n" + RETRACTION_NOTICE : ""),
     crossref_enabled: responses !== null,
     summary: {references: refs.length, style: majority(refs), ...counts},
     findings: byReference.get(null) ?? [],
@@ -60,14 +60,20 @@ function markup(value) {
 
 function findings(items, markdown) {
   const safe = markdown ? markup : String;
-  return items.map(item => "- [" + item.severity + "] " + item.code + " — " +
-    safe(item.message) + " Öneri: " + safe(item.suggestion));
+  return items.map(item => {
+    let line = "- [" + item.severity + "] " + item.code + " — " +
+      safe(item.message) + " Öneri: " + safe(item.suggestion);
+    for (const {label, url} of item.links ?? []) {
+      line += markdown ? " [" + safe(label) + "](<" + url + ">)" : " " + label + " (" + url + ")";
+    }
+    return line;
+  });
 }
 
 export function render(report, markdown = true) {
   const {summary} = report;
   const lines = [
-    (markdown ? "# " : "") + "Kaynakça denetim raporu", "", report.notice,
+    (markdown ? "# " : "") + "Kaynakça denetim raporu", "", ...report.notice.split("\n"),
     "Crossref: " + (report.crossref_enabled ? "açık" : "kapalı"), "",
   ];
   if (markdown) {
@@ -92,6 +98,7 @@ export function render(report, markdown = true) {
     if (ref.crossref) {
       const {message} = ref.crossref;
       lines.push("", markdown ? markup(message) : message);
+      if (ref.crossref.findings.length) lines.push("", ...findings(ref.crossref.findings, markdown));
     }
     lines.push("", "Elle doğrulama kontrol listesi", "");
     for (const [name, url] of Object.entries(ref.links)) {

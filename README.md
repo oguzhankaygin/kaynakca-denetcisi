@@ -29,7 +29,7 @@ python3 -m kaynakca web
 
 UTF-8 düz metinde her kaynağı ayrı satıra yazın. Paragrafları boş satırla ayırabilirsiniz. Aynı kaynağın devam satırlarını girintileyin. `[1]`, `1.` ve madde işaretleri desteklenir. BibTeX, dosya uzantısından veya girişin başındaki kayıttan tanınır. Örnek künyeler, DOI’ler ve ödev metni kurgusaldır.
 
-Terminal çıktısı renksizdir. `--md` özet tablosu ve işaretlenebilir kontrol listeleri üretir. `--json` ayrıştırılan alanları, bulguları, bağlantıları ve varsa Crossref sonucunu içerir. Çıkış kodu **1** hata düzeyinde bulgu veya okuma/ayrıştırma hatası, **0** ise hata düzeyinde bulgu olmadığını gösterir. Crossref sonuçları ayrı bir alanda raporlanır ve çıkış kodunu etkilemez.
+Terminal çıktısı renksizdir. `--md` özet tablosu ve işaretlenebilir kontrol listeleri üretir. `--json` ayrıştırılan alanları, bulguları, bağlantıları ve varsa Crossref sonucunu içerir. Çıkış kodu **1** hata düzeyinde bulgu veya okuma/ayrıştırma hatası, **0** ise hata düzeyinde bulgu olmadığını gösterir. Crossref sonuçları her kaynağın Crossref bölümünde raporlanır. Geri çekilme gibi hata düzeyindeki Crossref bulguları da özet sayılarına ve çıkış koduna yansımaz.
 
 Web komutu [yerel arayüzü](http://127.0.0.1:8791) açabileceğiniz adresi terminale yazar. Kaynakçayı veya BibTeX içeriğini kutuya yapıştırıp **Denetle** düğmesine basın. Web arayüzü çevrimdışı çalışır. `POST /api/denetle` UTF-8 düz metin veya `{"kaynakca":"..."}` biçiminde JSON kabul eder. `X-Kaynakca-Request: 1` olmadan 403, 200 KB (204.800 bayt) üzerinde 413 döner.
 
@@ -61,16 +61,25 @@ Belge bulguları
 | `NUMARA_SIRASI` | Uyarı | IEEE kaynak numaralarının 1’den başlayarak ardışık ilerlemesi |
 | `ATIF_KARSILIKSIZ` | Uyarı | Metin içi atfın kaynakçada karşılığı |
 | `ATIF_YOK` | Bilgi | Kaynakçadaki kaydın metinde kullanımı |
+| `GERI_CEKILMIS` | Hata | Crossref’te geri çekilme, kaldırılma veya kısmi geri çekilme |
+| `ENDISE_BILDIRIMI` | Uyarı | Crossref’te endişe bildirimi |
+| `DUZELTME_VAR` | Bilgi | Crossref’te düzeltme veya yeniden yayımlanma |
+| `GUNCELLEME_VAR` | Bilgi | Crossref’te diğer güncelleme bildirimleri |
+| `BILDIRIM_KAYDI` | Uyarı | DOI’nin Crossref’te başka bir yayına ait bildirim kaydı olması |
 
 ## Neyi yapmaz?
 
 Araç bir kaynağın gerçekliğini veya ödevdeki iddiayı desteklediğini kanıtlamaz. Çevrimdışı denetimde bağlantılar yalnızca hazırlanır. Google Scholar, Crossref ve varsa DOI bağlantısı sunulur. Türkçe olduğu tahmin edilen kaynaklar için TR Dizin ve YÖK Ulusal Tez Merkezi de listelenir. Bağlantıları açıp künyeyi ve içeriği elle kontrol edin.
 
-`--crossref` yalnızca DOI meta verisindeki başlığı, yılı ve ilk yazarı künye ile karşılaştırır. 404, ağ hatası ve karşılaştırılamayan alanlar ayrıca belirtilir. Bir DOI kaydının uyumlu görünmesi, kaynağın içeriği veya niteliği hakkında hüküm vermez.
+## Crossref
+
+CLI’da `--crossref` seçeneğiyle, yerel web ve tarayıcı sürümlerinde **DOI’leri Crossref ile karşılaştır** kutusuyla açılır. Başlık, yıl ve ilk yazar künye ile karşılaştırılır. Crossref kaydındaki geri çekilme, düzeltme, endişe ve diğer güncelleme bildirimleri varsa tarihleri ve DOI bağlantılarıyla gösterilir. Kaynağın DOI’si bir bildirim kaydına aitse rapor, varsa asıl yayının DOI bağlantısını da verir. 404, ağ hatası ve karşılaştırılamayan alanlar ayrıca belirtilir.
+
+Geri çekilme bilgisi Crossref’teki Retraction Watch verisine dayanır. Bulgu yoksa bu, yayının geri çekilmediğini kanıtlamaz.
 
 ## Gizlilik
 
-Varsayılan CLI ve web arayüzü herhangi bir dış istek yapmaz. Web sunucusu yalnızca `127.0.0.1` üzerinde dinler. Gönderilen metin bellekte işlenir ve kaydedilmez. Bir arama bağlantısını açtığınızda bağlantıdaki arama terimi ilgili hizmete gider. `--crossref` kullanırsanız geçerli biçimdeki DOI’ler, genel bir User-Agent ile ve e-posta adresi gönderilmeden Crossref’e iletilir. Sorgu zaman aşımı 10 saniyedir ve saniyede en fazla iki istek başlatılır.
+Varsayılan CLI ve web arayüzü herhangi bir dış istek yapmaz. Web sunucusu yalnızca `127.0.0.1` üzerinde dinler. Gönderilen metin bellekte işlenir ve kaydedilmez. Bir arama bağlantısını açtığınızda bağlantıdaki arama terimi ilgili hizmete gider. Crossref karşılaştırmasını açarsanız Crossref’e yalnızca geçerli biçimdeki DOI’ler iletilir. CLI ve yerel web sunucusu genel bir User-Agent kullanır ve e-posta adresi göndermez. Sorgu zaman aşımı 10 saniyedir ve saniyede en fazla iki istek başlatılır.
 
 ## Sınırlamalar
 

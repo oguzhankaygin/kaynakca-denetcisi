@@ -29,3 +29,13 @@ for (const entry of cases) {
     }
   });
 }
+
+test("eşi olmayan vekil karakterler Crossref etiketlerinden atılır (Python ile aynı)", () => {
+  const text = "Işık, A. (2022). Kurgusal iz. Örnek Yay. doi:10.0000/ornek.iz";
+  const message = {"updated-by": [{type: "retraction\ud800", label: "Ret\udc00raction \u{1F600}"}]};
+  const {report} = audit(text, {"10.0000/ornek.iz": {status: 200, payload: {message}}}, {year});
+  const [finding] = report.references[0].crossref.findings;
+  assert.equal(finding.code, "GERI_CEKILMIS");
+  assert.match(finding.message, /Retraction \u{1F600}/u);
+  assert.ok(JSON.stringify(report).isWellFormed());
+});

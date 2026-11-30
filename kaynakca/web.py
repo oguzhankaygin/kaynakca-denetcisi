@@ -75,7 +75,8 @@ class Handler(BaseHTTPRequestHandler):
                 if not isinstance(payload, dict) or not isinstance(payload.get("kaynakca"), str):
                     raise ValueError("JSON gövdesinde kaynakca metni gerekli.")
                 text = payload["kaynakca"]
-            report = build(text)
+            online = self.headers.get_all("X-Kaynakca-Crossref") == ["1"]
+            report = build(text, online=online)
         except TimeoutError:
             self._json(408, {"error": "İstek gövdesi zamanında alınamadı."})
             return

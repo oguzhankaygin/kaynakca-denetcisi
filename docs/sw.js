@@ -1,7 +1,7 @@
 "use strict";
 
 // Uygulama dosyaları ağ öncelikli; çevrimdışıyken önbellekten sunulur.
-const CACHE = "kaynakca-denetcisi-v4";
+const CACHE = "kaynakca-denetcisi-v5";
 const DOSYALAR = ["./", "./index.html", "./app.js", "./crossref.js", "./pages.js", "./pages.css", "./style.css",
   "./manifest.webmanifest", "./ikon.svg", "./ikon-192.png", "./ikon-512.png", "./js/index.js",
   "./js/parse.js", "./js/rules.js", "./js/crossref.js", "./js/report.js", "./js/unicode.js"];

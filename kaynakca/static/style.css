@@ -40,6 +40,9 @@ form, article {
 }
 label { font-weight: 650; }
 #help { margin: .15rem 0 .75rem; }
+.crossref-option { display: block; }
+#crossref-help { margin: .25rem 0 1rem; }
+#status { overflow-wrap: anywhere; }
 textarea {
   display: block;
   width: 100%;
@@ -72,3 +75,4 @@ ul { padding-inline-start: 1.6rem; }
 li + li { margin-top: .35rem; }
 .checklist { list-style: none; padding-inline-start: 0; }
 .checklist input { margin-inline-end: .55rem; }
+.crossref-alarm { font-weight: 700; border-left: 4px solid var(--text); padding-left: .5rem; }

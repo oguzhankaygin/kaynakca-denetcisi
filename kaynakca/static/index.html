@@ -18,6 +18,11 @@
       <label for="input">Kaynakça</label>
       <p id="help">Her kaynağı ayrı satıra yazın veya BibTeX içeriğini yapıştırın.</p>
       <textarea id="input" rows="9" aria-describedby="help" required></textarea>
+      <label class="crossref-option">
+        <input id="crossref" type="checkbox" aria-describedby="crossref-help">
+        DOI’leri Crossref ile karşılaştır
+      </label>
+      <p id="crossref-help">Bu seçeneği açarsanız Crossref’e yalnızca geçerli DOI’ler gönderilir.</p>
       <button type="submit">Denetle</button>
     </form>
     <p id="status" role="status"></p>

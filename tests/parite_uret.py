@@ -109,12 +109,49 @@ def custom_inputs():
         "bib-kapanmamış-yorum": "@comment(kapanmamış",
         "bib-geçersiz-kayıt-başlığı": "@book{k}\nsonrası",
         "bib-yorum-sonrası": "% yorum\n% yorum\n@book{k, title={A}}",
+        "parantezli-doi-bağlantısı": "Wakefield, A. J. (1998). Başlık. The Lancet, 351(9103), 637–641. "
+                                     "https://doi.org/10.1016/S0140-6736(97)11096-0",
+        "parantez-içinde-bağlantı": "Işık, A. (2022). Kurgusal iz (https://example.invalid/a). Örnek Yay.",
+        "iç-içe-parantezli-bağlantı": "Işık, A. (2022). Kurgusal iz. https://example.invalid/a(b(c))d",
     }
 
 
 def crossref_inputs():
     metadata = {"title": ["Kurgusal iz"], "author": [{"family": "IŞIK"}],
                 "published": {"date-parts": [[2022]]}}
+    notice = {"type": "retraction", "label": "Retraction", "DOI": "10.0000/bildirim(1)",
+              "updated": {"date-parts": [[2010, 2, 6]]}}
+    updates = {
+        kind: {"updated-by": [{**notice, "type": kind, "label": kind}]}
+        for kind in ("retraction", "withdrawal", "removal", "partial_retraction",
+                     "expression_of_concern", "correction", "erratum", "corrigendum", "reinstatement")
+    }
+    updates.update({
+        "birleşik-ve-sıralı": {"updated-by": [
+            notice, {"type": "correction"},
+            {**notice, "type": " RETRACTION ", "DOI": "10.0000/eski", "updated": {"date-parts": [[2004, 3]]}},
+            {**notice, "updated": {"date-parts": [[2010]]}},
+            {"type": "Retraction", "label": "Tarihi olmayan bildirim"},
+        ]},
+        "tarihsiz": {"updated-by": [{"type": "correction", "label": "Correction"}]},
+        "bilinmeyen-tür": {"updated-by": [{"type": "__proto__", "label": "Publisher Update"}]},
+        "bildirim-kaydı": {"update-to": [{**notice, "DOI": "10.0000/ornek(1)/iz"}]},
+        "iki-yönlü-bildirim": {"updated-by": [notice], "update-to": [{"type": "ERRATUM"}]},
+        "eksik-alanlar": {"updated-by": [{}, {"label": "Başka bildirim"}]},
+        "yanlış-alan-tipleri": {"updated-by": [{"type": 7, "label": ["Retraction"], "DOI": {}, "updated": 4}]},
+        "hatalı-tarih-ve-doi": {"updated-by": [
+            {**notice, "DOI": "https://baska.example/", "updated": {"date-parts": [[2010, True]]}},
+            {**notice, "updated": {"date-parts": [2010]}},
+        ]},
+        "boş-güncellemeler": {"updated-by": None, "update-to": None},
+        "nesne-güncelleme": {"updated-by": notice, "update-to": notice},
+        "önem-sırası": {"updated-by": [{"type": "correction", "label": "Correction"},
+                                       {"type": "expression_of_concern", "label": "EoC"}, notice]},
+        "hatalı-dizi-öğeleri": {"updated-by": [3, None, [], notice], "update-to": [3]},
+    })
+    for name, update in updates.items():
+        yield {"name": "crossref-güncelleme-" + name, "text": ENTRY,
+               "responses": {"10.0000/ornek.iz": {"status": 200, "payload": {"message": metadata | update}}}}
     for name, response in {
         "eşleşme": {"status": 200, "payload": {"message": metadata}},
         "uyuşmazlık": {"status": 200, "payload": {"message": {

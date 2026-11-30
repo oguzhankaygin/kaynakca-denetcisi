@@ -1,10 +1,93 @@
 import {DOI, normalize, surname} from "./parse.js";
 import {casefold} from "./unicode.js";
 
-const result = (status, message) => ({status, message});
+const result = (status, message, findings = []) => ({status, message, findings});
 const isDict = value => value !== null && typeof value === "object" && !Array.isArray(value);
 const truthy = value => isDict(value) ? Object.keys(value).length > 0 :
   Array.isArray(value) ? value.length > 0 : Boolean(value);
+
+export const RETRACTION_NOTICE =
+  "Geri çekilme bilgisi Crossref'teki Retraction Watch verisine dayanır; " +
+  "bulgu yoksa bu, yayının geri çekilmediğini kanıtlamaz.";
+
+const RETRACTION_SUGGESTION =
+  "Kaynağı kullanmayın veya geri çekilme bildirimini ve gerekçesini okuyup metinde açıkça belirtin.";
+const UPDATE_SUGGESTION = "Bildirimi okuyun ve kullandığınız bilgiyi yayının güncel sürümünden kontrol edin.";
+const UPDATE_TYPES = new Map(Object.entries({
+  retraction: ["GERI_CEKILMIS", "hata", "Bu yayın geri çekilmiş"],
+  withdrawal: ["GERI_CEKILMIS", "hata", "Bu yayın geri çekilmiş"],
+  removal: ["GERI_CEKILMIS", "hata", "Bu yayın kaldırılmış"],
+  partial_retraction: ["GERI_CEKILMIS", "hata", "Bu yayın kısmen geri çekilmiş"],
+  expression_of_concern: ["ENDISE_BILDIRIMI", "uyari", "Bu yayın için endişe bildirimi var"],
+  correction: ["DUZELTME_VAR", "bilgi", "Bu yayın için düzeltme var"],
+  erratum: ["DUZELTME_VAR", "bilgi", "Bu yayın için düzeltme var"],
+  corrigendum: ["DUZELTME_VAR", "bilgi", "Bu yayın için düzeltme var"],
+  reinstatement: ["DUZELTME_VAR", "bilgi", "Bu yayın yeniden yayımlandı"],
+}));
+
+export function doiUrl(doi) {
+  return "https://doi.org/" + encodeURIComponent(doi).replace(/[!'()*]|%2F/gu, part =>
+    part === "%2F" ? "/" : "%" + part.charCodeAt(0).toString(16).toUpperCase());
+}
+
+function cleanString(value) {
+  // Eşi olmayan vekil karakterler UTF-8 çıktısını bozar; Crossref etiketlerinden at (Python ile aynı).
+  return typeof value === "string"
+    ? value.replace(/\p{Cs}/gu, "").split(/[\p{White_Space}\x1c-\x1f]+/u).filter(Boolean).join(" ") : "";
+}
+
+function updateDate(value) {
+  const parts = isDict(value) ? value["date-parts"] : null;
+  const date = Array.isArray(parts) ? parts[0] : null;
+  if (!Array.isArray(date) || date.length < 1 || date.length > 3) return "";
+  const limits = [9999, 12, 31];
+  if (date.some((part, index) => !Number.isInteger(part) || part < 1 || part > limits[index])) return "";
+  return date.map((part, index) => String(part).padStart(index === 0 ? 4 : 2, "0")).join("-");
+}
+
+function records(value) {
+  if (!Array.isArray(value)) return [];
+  return value.filter(isDict).map(item => {
+    const kind = cleanString(item.type).toLowerCase();
+    return {kind, label: cleanString(item.label) || kind || "Tür belirtilmemiş",
+      date: updateDate(item.updated), doi: cleanString(item.DOI)};
+  });
+}
+
+function finding(code, severity, message, suggestion, items, linkLabel) {
+  const ordered = [...items].sort((a, b) => {
+    const first = a.date || "~";
+    const second = b.date || "~";
+    return first < second ? -1 : Number(first > second);
+  });
+  const details = ordered.map(({label, date}) => label + ", " + (date || "tarihsiz")).join(", ");
+  const dois = new Set(ordered.map(item => item.doi).filter(doi => DOI.test(doi) && !/[\uD800-\uDFFF]/u.test(doi)));
+  return {code, severity, message: message + " (" + details + ").", suggestion,
+    links: [...dois].map(doi => ({label: linkLabel + " DOI: " + doi, url: doiUrl(doi)}))};
+}
+
+function updates(metadata) {
+  const groups = new Map();
+  for (const item of records(metadata["updated-by"])) {
+    if (!groups.has(item.kind)) groups.set(item.kind, []);
+    groups.get(item.kind).push(item);
+  }
+  const findings = [];
+  for (const [kind, items] of groups) {
+    const [code, severity, message] = UPDATE_TYPES.get(kind) ??
+      ["GUNCELLEME_VAR", "bilgi", "Bu yayın için güncelleme bildirimi var"];
+    const suggestion = severity === "hata" ? RETRACTION_SUGGESTION : UPDATE_SUGGESTION;
+    findings.push(finding(code, severity, message, suggestion, items, "Bildirim"));
+  }
+  const targets = records(metadata["update-to"]);
+  if (targets.length) {
+    findings.push(finding("BILDIRIM_KAYDI", "uyari", "Bu DOI bir bildirim kaydı",
+      "Asıl makaleyi kaynak gösterin.", targets, "Asıl makale"));
+  }
+  // Geri çekilme gibi önemli bildirimler bilgi düzeyindeki düzeltmelerden önce gelsin.
+  const order = ["hata", "uyari", "bilgi"];
+  return findings.sort((a, b) => order.indexOf(a.severity) - order.indexOf(b.severity));
+}
 
 function typeName(value) {
   if (value === null) return "NoneType";
@@ -66,9 +149,10 @@ function compare(ref, metadata) {
     if (!truthy(local) || !truthy(remote)) differences.push(label + " karşılaştırılamadı");
     else if (local !== (typeof remote === "boolean" ? Number(remote) : remote)) differences.push(label);
   }
+  const findings = updates(metadata);
   return differences.length
-    ? result("mismatch", "DOI kaydıyla uyumsuz: " + differences.join(", "))
-    : result("match", "DOI kaydıyla uyumlu");
+    ? result("mismatch", "DOI kaydıyla uyumsuz: " + differences.join(", "), findings)
+    : result("match", "DOI kaydıyla uyumlu", findings);
 }
 
 export function doiRequests(references) {

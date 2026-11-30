@@ -29,7 +29,7 @@ class SiteTests(unittest.TestCase):
         for name in listing[1:]:
             with self.subTest(name=name):
                 self.assertTrue((docs / name).is_file())
-        self.assertIn('const CACHE = "kaynakca-denetcisi-v4";', sw)
+        self.assertIn('const CACHE = "kaynakca-denetcisi-v5";', sw)
         self.assertEqual({name for name in listing if name.startswith("./js/")},
                          {f"./js/{path.name}" for path in (docs / "js").glob("*.js")})
 

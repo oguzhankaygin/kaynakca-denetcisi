@@ -7,12 +7,14 @@ from unittest.mock import patch
 from urllib.error import HTTPError, URLError
 
 from kaynakca.__main__ import main
-from kaynakca.crossref import lookup
+from kaynakca.crossref import RETRACTION_NOTICE, lookup
 from kaynakca.parse import parse
 from kaynakca.report import build, render, to_json
 from kaynakca.web import MAX_BODY, Handler
 
 ENTRY = "Işık, A. (2022). Kurgusal iz. Örnek Yay. doi:10.0000/ornek.iz"
+RETRACTION = {"type": "retraction", "label": "Retraction", "DOI": "10.0000/bildirim(1)",
+              "updated": {"date-parts": [[2010, 2, 6]]}}
 
 
 class ReportTests(unittest.TestCase):
@@ -30,6 +32,7 @@ class ReportTests(unittest.TestCase):
         self.assertIn("[TR Dizin]", markdown)
         self.assertIn("[YÖK Tez]", markdown)
         self.assertNotIn("doğrulandı", markdown)
+        self.assertNotIn(RETRACTION_NOTICE, markdown)
 
     def test_cli_formats_and_codes(self):
         for option, match in (("--md", "# Kaynakça"), ("--json", '"references"')):
@@ -70,6 +73,72 @@ class CrossrefTests(unittest.TestCase):
         self.assertEqual(first.args[0].get_header("User-agent"), "kaynakca-denetcisi/0.1")
         self.assertEqual(first.kwargs, {"timeout": 10})
         self.assertEqual([call.args for call in sleep.call_args_list], [(0.5,)] * 3)
+
+    def test_updates_are_grouped_sorted_and_linked(self):
+        updates = [
+            RETRACTION, {"type": "ReTrAcTiOn", "label": "Tarih yok"},
+            {"type": "retraction", "label": "Eski bildirim", "DOI": "10.0000/eski",
+             "updated": {"date-parts": [[2004, 3]]}},
+            {"type": "partial_retraction"}, {"type": "expression_of_concern"},
+            {"type": "reinstatement"}, {"type": "other", "label": "Publisher Update"},
+        ]
+        metadata = {"updated-by": updates, "update-to": [{"type": "erratum", "DOI": "10.0000/asil"}]}
+        data = build(ENTRY, crossref_responses={
+            "10.0000/ornek.iz": {"status": 200, "payload": {"message": metadata}},
+        })
+        source = data["references"][0]["crossref"]
+        self.assertEqual(source["status"], "mismatch")
+        findings = source["findings"]
+        self.assertEqual([(item["code"], item["severity"]) for item in findings], [
+            ("GERI_CEKILMIS", "hata"), ("GERI_CEKILMIS", "hata"), ("ENDISE_BILDIRIMI", "uyari"),
+            ("BILDIRIM_KAYDI", "uyari"), ("DUZELTME_VAR", "bilgi"), ("GUNCELLEME_VAR", "bilgi"),
+        ])
+        self.assertIn("Eski bildirim, 2004-03, Retraction, 2010-02-06, Tarih yok, tarihsiz", findings[0]["message"])
+        self.assertIn("kısmen", findings[1]["message"])
+        self.assertIn("yeniden yayımlandı", findings[4]["message"])
+        self.assertIn("Publisher Update", findings[5]["message"])
+        self.assertEqual(findings[3]["links"][0]["url"], "https://doi.org/10.0000/asil")
+        self.assertEqual(data["summary"], build(ENTRY)["summary"])
+        markdown = render(data, markdown=True)
+        self.assertIn(RETRACTION_NOTICE, markdown)
+        self.assertIn("](<https://doi.org/10.0000/bildirim%281%29>)", markdown)
+        self.assertIn("https://doi.org/10.0000/bildirim%281%29", render(data))
+
+    def test_lone_surrogates_in_update_labels_do_not_break_utf8_output(self):
+        metadata = {"updated-by": [{"type": "retraction\ud800", "label": "Ret\udc00raction \U0001F600"}]}
+        data = build(ENTRY, crossref_responses={
+            "10.0000/ornek.iz": {"status": 200, "payload": {"message": metadata}},
+        })
+        finding = data["references"][0]["crossref"]["findings"][0]
+        self.assertEqual(finding["code"], "GERI_CEKILMIS")
+        self.assertIn("Retraction \U0001F600", finding["message"])
+        for text in (render(data), render(data, markdown=True), json.dumps(data, ensure_ascii=False)):
+            text.encode("utf-8")
+
+    def test_invalid_update_fields_and_failed_responses(self):
+        payload = {"message": {"updated-by": [RETRACTION]}}
+        bad_payload = {"message": {"title": [7], "updated-by": [RETRACTION]}}
+        for response in ({"status": 0, "payload": payload}, {"status": 404, "payload": payload},
+                         {"status": 200}, {"status": 200, "payload": bad_payload}):
+            with self.subTest(response=response):
+                data = build(ENTRY, crossref_responses={"10.0000/ornek.iz": response})
+                self.assertEqual(data["references"][0]["crossref"]["findings"], [])
+                self.assertIn(RETRACTION_NOTICE, data["notice"])
+        for malformed in (None, RETRACTION, [42, None, "retraction"]):
+            with self.subTest(malformed=malformed):
+                result = lookup(parse(ENTRY), lambda _: {"updated-by": malformed, "update-to": malformed})
+                self.assertEqual(result[1].findings, [])
+
+    @patch("kaynakca.crossref.urlopen")
+    def test_cli_retraction_does_not_change_exit_code(self, request):
+        request.return_value = io.BytesIO(json.dumps({"message": {"updated-by": [RETRACTION]}}).encode())
+        with patch("sys.stdin", io.StringIO(ENTRY)), redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(main(["-", "--crossref", "--json"]), 0)
+        data = json.loads(output.getvalue())
+        self.assertEqual(data["summary"]["hata"], 0)
+        finding = data["references"][0]["crossref"]["findings"][0]
+        self.assertEqual((finding["code"], finding["severity"]), ("GERI_CEKILMIS", "hata"))
+        self.assertEqual(finding["links"][0]["url"], "https://doi.org/10.0000/bildirim%281%29")
 
 
 class MemoryConnection:
@@ -117,6 +186,19 @@ class HTTPTests(unittest.TestCase):
         headers.update({"Content-Length": str(len(body)), "Content-Type": "application/json"})
         self.assertEqual(exchange("POST", route, headers, body)[0], HTTPStatus.OK)
         request.assert_not_called()
+
+    @patch("kaynakca.crossref.urlopen")
+    def test_local_web_crossref_opt_in(self, request):
+        request.return_value = io.BytesIO(json.dumps({"message": {"updated-by": [RETRACTION]}}).encode())
+        body = ENTRY.encode()
+        headers = {"X-Kaynakca-Request": "1", "X-Kaynakca-Crossref": "1",
+                   "Content-Length": str(len(body))}
+        status, _, content = exchange("POST", "/api/denetle", headers, body)
+        self.assertEqual(status, HTTPStatus.OK)
+        data = json.loads(content)
+        self.assertTrue(data["crossref_enabled"])
+        self.assertEqual(data["references"][0]["crossref"]["findings"][0]["code"], "GERI_CEKILMIS")
+        request.assert_called_once()
 
     def test_body_limit_at_exact_boundary_and_invalid_body(self):
         headers = {"X-Kaynakca-Request": "1", "Content-Length": str(MAX_BODY)}

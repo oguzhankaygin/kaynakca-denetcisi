@@ -43,9 +43,10 @@ def build(text, *, bibtex=False, document=None, online=False, crossref_responses
         results = crossref.compare_responses(refs, crossref_responses)
     else:
         results = crossref.lookup(refs) if online else {}
+    crossref_enabled = online or crossref_responses is not None
     return {
-        "notice": NOTICE,
-        "crossref_enabled": online or crossref_responses is not None,
+        "notice": NOTICE + ("\n" + crossref.RETRACTION_NOTICE if crossref_enabled else ""),
+        "crossref_enabled": crossref_enabled,
         "summary": {
             "references": len(refs), "style": majority(refs),
             **{level: counts[level] for level in ("hata", "uyari", "bilgi")},
@@ -71,17 +72,21 @@ def _markdown(value):
 
 def _findings(items, markdown):
     safe = _markdown if markdown else str
-    return [
-        f"- [{item['severity']}] {item['code']} — {safe(item['message'])} Öneri: {safe(item['suggestion'])}"
-        for item in items
-    ]
+    lines = []
+    for item in items:
+        line = f"- [{item['severity']}] {item['code']} — {safe(item['message'])} Öneri: {safe(item['suggestion'])}"
+        for link in item.get("links", []):
+            label, url = safe(link["label"]), link["url"]
+            line += f" [{label}](<{url}>)" if markdown else f" {label} ({url})"
+        lines.append(line)
+    return lines
 
 
 def render(report, *, markdown=False):
     summary = report["summary"]
     heading = "#" if markdown else ""
     lines = [
-        f"{heading} Kaynakça denetim raporu".lstrip(), "", report["notice"],
+        f"{heading} Kaynakça denetim raporu".lstrip(), "", *report["notice"].split("\n"),
         "Crossref: " + ("açık" if report["crossref_enabled"] else "kapalı"), "",
     ]
     if markdown:
@@ -114,6 +119,8 @@ def render(report, *, markdown=False):
         if ref["crossref"]:
             message = ref["crossref"]["message"]
             lines += ["", _markdown(message) if markdown else message]
+            if ref["crossref"]["findings"]:
+                lines += ["", *_findings(ref["crossref"]["findings"], markdown)]
         lines += ["", "Elle doğrulama kontrol listesi", ""]
         for name, url in ref["links"].items():
             lines.append(f"- [ ] [{name}](<{url}>)" if markdown else f"[ ] {name}: {url}")
