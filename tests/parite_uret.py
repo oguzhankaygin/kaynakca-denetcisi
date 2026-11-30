@@ -113,6 +113,9 @@ def custom_inputs():
                                      "https://doi.org/10.1016/S0140-6736(97)11096-0",
         "parantez-içinde-bağlantı": "Işık, A. (2022). Kurgusal iz (https://example.invalid/a). Örnek Yay.",
         "iç-içe-parantezli-bağlantı": "Işık, A. (2022). Kurgusal iz. https://example.invalid/a(b(c))d",
+        "iki-düzey-parantez-ve-kapanış": "Işık, A. (2022). Kurgusal iz (bkz. https://example.invalid/a_(b_(c))).",
+        "üç-düzey-parantez": "Işık, A. (2022). Kurgusal iz. https://example.invalid/a(b(c(d)))e",
+        "kapanmamış-iç-parantez": "Işık, A. (2022). Kurgusal iz. https://example.invalid/a(b(c",
     }
 
 

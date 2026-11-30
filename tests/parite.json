@@ -23228,7 +23228,7 @@
             "summary": {
               "references": 1,
               "style": "APA 7",
-              "hata": 0,
+              "hata": 1,
               "uyari": 1,
               "bilgi": 0
             },
@@ -23241,7 +23241,209 @@
                 ],
                 "year": 2022,
                 "title": "Kurgusal iz",
-                "source": "(b(c))d",
+                "source": "",
+                "volume": "",
+                "issue": "",
+                "pages": "",
+                "doi": "",
+                "url": "https://example.invalid/a(b(c))d",
+                "access_date": "",
+                "style": "APA 7",
+                "confidence": 0.95,
+                "number": null,
+                "kind": "web",
+                "language": "",
+                "author_text": "Işık, A.",
+                "doi_from_url": false,
+                "index": 1,
+                "findings": [
+                  {
+                    "code": "EKSIK_SOURCE",
+                    "severity": "hata",
+                    "message": "Dergi, yayınevi veya site adı eksik.",
+                    "suggestion": "Dergi, yayınevi veya site adı bilgisini kaynağın künyesinden ekleyin.",
+                    "reference": 1
+                  },
+                  {
+                    "code": "ERISIM_TARIHI",
+                    "severity": "uyari",
+                    "message": "Web kaynağında erişim tarihi eksik.",
+                    "suggestion": "Kaynağa eriştiğiniz tarihi ekleyin.",
+                    "reference": 1
+                  }
+                ],
+                "links": {
+                  "Google Scholar": "https://scholar.google.com/scholar?q=Kurgusal+iz",
+                  "Crossref": "https://search.crossref.org/?q=Kurgusal+iz",
+                  "TR Dizin": "https://search.trdizin.gov.tr/tr/yayin/ara",
+                  "YÖK Tez": "https://tez.yok.gov.tr/UlusalTezMerkezi/"
+                },
+                "crossref": null
+              }
+            ]
+          },
+          "markdown": "# Kaynakça denetim raporu\n\nBiçim denetimi ve DOI meta verisi karşılaştırması kaynak gerçekliğini kanıtlamaz.\nCrossref: kapalı\n\n| Kaynak | Baskın stil | Hata | Uyarı | Bilgi |\n| ---: | --- | ---: | ---: | ---: |\n| 1 | APA 7 | 1 | 1 | 0 |\n\n## 1. Kurgusal iz\n\nStil tahmini: APA 7 (95%)\n\n- [hata] EKSIK_SOURCE — Dergi, yayınevi veya site adı eksik\\. Öneri: Dergi, yayınevi veya site adı bilgisini kaynağın künyesinden ekleyin\\.\n- [uyari] ERISIM_TARIHI — Web kaynağında erişim tarihi eksik\\. Öneri: Kaynağa eriştiğiniz tarihi ekleyin\\.\n\nElle doğrulama kontrol listesi\n\n- [ ] [Google Scholar](<https://scholar.google.com/scholar?q=Kurgusal+iz>)\n- [ ] [Crossref](<https://search.crossref.org/?q=Kurgusal+iz>)\n- [ ] [TR Dizin](<https://search.trdizin.gov.tr/tr/yayin/ara>)\n- [ ] [YÖK Tez](<https://tez.yok.gov.tr/UlusalTezMerkezi/>)"
+        }
+      }
+    },
+    {
+      "name": "iki-düzey-parantez-ve-kapanış",
+      "text": "Işık, A. (2022). Kurgusal iz (bkz. https://example.invalid/a_(b_(c))).",
+      "dois": {
+        "value": {}
+      },
+      "audit": {
+        "value": {
+          "report": {
+            "notice": "Biçim denetimi ve DOI meta verisi karşılaştırması kaynak gerçekliğini kanıtlamaz.",
+            "crossref_enabled": false,
+            "summary": {
+              "references": 1,
+              "style": "APA 7",
+              "hata": 0,
+              "uyari": 1,
+              "bilgi": 0
+            },
+            "findings": [],
+            "references": [
+              {
+                "raw": "Işık, A. (2022). Kurgusal iz (bkz. https://example.invalid/a_(b_(c))).",
+                "authors": [
+                  "Işık, A."
+                ],
+                "year": 2022,
+                "title": "Kurgusal iz (bkz",
+                "source": ")",
+                "volume": "",
+                "issue": "",
+                "pages": "",
+                "doi": "",
+                "url": "https://example.invalid/a_(b_(c))",
+                "access_date": "",
+                "style": "APA 7",
+                "confidence": 0.95,
+                "number": null,
+                "kind": "web",
+                "language": "",
+                "author_text": "Işık, A.",
+                "doi_from_url": false,
+                "index": 1,
+                "findings": [
+                  {
+                    "code": "ERISIM_TARIHI",
+                    "severity": "uyari",
+                    "message": "Web kaynağında erişim tarihi eksik.",
+                    "suggestion": "Kaynağa eriştiğiniz tarihi ekleyin.",
+                    "reference": 1
+                  }
+                ],
+                "links": {
+                  "Google Scholar": "https://scholar.google.com/scholar?q=Kurgusal+iz+%28bkz",
+                  "Crossref": "https://search.crossref.org/?q=Kurgusal+iz+%28bkz",
+                  "TR Dizin": "https://search.trdizin.gov.tr/tr/yayin/ara",
+                  "YÖK Tez": "https://tez.yok.gov.tr/UlusalTezMerkezi/"
+                },
+                "crossref": null
+              }
+            ]
+          },
+          "markdown": "# Kaynakça denetim raporu\n\nBiçim denetimi ve DOI meta verisi karşılaştırması kaynak gerçekliğini kanıtlamaz.\nCrossref: kapalı\n\n| Kaynak | Baskın stil | Hata | Uyarı | Bilgi |\n| ---: | --- | ---: | ---: | ---: |\n| 1 | APA 7 | 0 | 1 | 0 |\n\n## 1. Kurgusal iz \\(bkz\n\nStil tahmini: APA 7 (95%)\n\n- [uyari] ERISIM_TARIHI — Web kaynağında erişim tarihi eksik\\. Öneri: Kaynağa eriştiğiniz tarihi ekleyin\\.\n\nElle doğrulama kontrol listesi\n\n- [ ] [Google Scholar](<https://scholar.google.com/scholar?q=Kurgusal+iz+%28bkz>)\n- [ ] [Crossref](<https://search.crossref.org/?q=Kurgusal+iz+%28bkz>)\n- [ ] [TR Dizin](<https://search.trdizin.gov.tr/tr/yayin/ara>)\n- [ ] [YÖK Tez](<https://tez.yok.gov.tr/UlusalTezMerkezi/>)"
+        }
+      }
+    },
+    {
+      "name": "üç-düzey-parantez",
+      "text": "Işık, A. (2022). Kurgusal iz. https://example.invalid/a(b(c(d)))e",
+      "dois": {
+        "value": {}
+      },
+      "audit": {
+        "value": {
+          "report": {
+            "notice": "Biçim denetimi ve DOI meta verisi karşılaştırması kaynak gerçekliğini kanıtlamaz.",
+            "crossref_enabled": false,
+            "summary": {
+              "references": 1,
+              "style": "APA 7",
+              "hata": 0,
+              "uyari": 1,
+              "bilgi": 0
+            },
+            "findings": [],
+            "references": [
+              {
+                "raw": "Işık, A. (2022). Kurgusal iz. https://example.invalid/a(b(c(d)))e",
+                "authors": [
+                  "Işık, A."
+                ],
+                "year": 2022,
+                "title": "Kurgusal iz",
+                "source": "(b(c(d)))e",
+                "volume": "",
+                "issue": "",
+                "pages": "",
+                "doi": "",
+                "url": "https://example.invalid/a",
+                "access_date": "",
+                "style": "APA 7",
+                "confidence": 0.95,
+                "number": null,
+                "kind": "web",
+                "language": "",
+                "author_text": "Işık, A.",
+                "doi_from_url": false,
+                "index": 1,
+                "findings": [
+                  {
+                    "code": "ERISIM_TARIHI",
+                    "severity": "uyari",
+                    "message": "Web kaynağında erişim tarihi eksik.",
+                    "suggestion": "Kaynağa eriştiğiniz tarihi ekleyin.",
+                    "reference": 1
+                  }
+                ],
+                "links": {
+                  "Google Scholar": "https://scholar.google.com/scholar?q=Kurgusal+iz",
+                  "Crossref": "https://search.crossref.org/?q=Kurgusal+iz",
+                  "TR Dizin": "https://search.trdizin.gov.tr/tr/yayin/ara",
+                  "YÖK Tez": "https://tez.yok.gov.tr/UlusalTezMerkezi/"
+                },
+                "crossref": null
+              }
+            ]
+          },
+          "markdown": "# Kaynakça denetim raporu\n\nBiçim denetimi ve DOI meta verisi karşılaştırması kaynak gerçekliğini kanıtlamaz.\nCrossref: kapalı\n\n| Kaynak | Baskın stil | Hata | Uyarı | Bilgi |\n| ---: | --- | ---: | ---: | ---: |\n| 1 | APA 7 | 0 | 1 | 0 |\n\n## 1. Kurgusal iz\n\nStil tahmini: APA 7 (95%)\n\n- [uyari] ERISIM_TARIHI — Web kaynağında erişim tarihi eksik\\. Öneri: Kaynağa eriştiğiniz tarihi ekleyin\\.\n\nElle doğrulama kontrol listesi\n\n- [ ] [Google Scholar](<https://scholar.google.com/scholar?q=Kurgusal+iz>)\n- [ ] [Crossref](<https://search.crossref.org/?q=Kurgusal+iz>)\n- [ ] [TR Dizin](<https://search.trdizin.gov.tr/tr/yayin/ara>)\n- [ ] [YÖK Tez](<https://tez.yok.gov.tr/UlusalTezMerkezi/>)"
+        }
+      }
+    },
+    {
+      "name": "kapanmamış-iç-parantez",
+      "text": "Işık, A. (2022). Kurgusal iz. https://example.invalid/a(b(c",
+      "dois": {
+        "value": {}
+      },
+      "audit": {
+        "value": {
+          "report": {
+            "notice": "Biçim denetimi ve DOI meta verisi karşılaştırması kaynak gerçekliğini kanıtlamaz.",
+            "crossref_enabled": false,
+            "summary": {
+              "references": 1,
+              "style": "APA 7",
+              "hata": 0,
+              "uyari": 1,
+              "bilgi": 0
+            },
+            "findings": [],
+            "references": [
+              {
+                "raw": "Işık, A. (2022). Kurgusal iz. https://example.invalid/a(b(c",
+                "authors": [
+                  "Işık, A."
+                ],
+                "year": 2022,
+                "title": "Kurgusal iz",
+                "source": "(b(c",
                 "volume": "",
                 "issue": "",
                 "pages": "",

@@ -16,7 +16,8 @@ BULLET = re.compile(r"^\s*[-*•–]\s+")
 DOI = re.compile(r"10\.\d{4,9}/[^\s<>\"?#]+", re.I)
 # Dengeli parantezler bağlantının parçasıdır (ör. doi.org/10.1016/S0140-6736(97)11096-0);
 # eşi olmayan kapanış parantezi ise çevre metne aittir.
-URL = re.compile(r"https?://(?:[^\s<>\"\]\}\)\(]|\([^\s<>\"()]*\))+", re.I)
+# Vikipedi tarzı bağlantılar için iki düzey parantez; eşleşmeyen kapanış parantezi künyeye aittir.
+URL = re.compile(r"https?://(?:[^\s<>\"\]\}\)\(]|\((?:[^\s<>\"()]|\([^\s<>\"()]*\))*\))+", re.I)
 ACCESS = re.compile(
     r"(?:erişim(?: tarihi)?|accessed|retrieved)\s*[:.,]?\s*"
     r"(\d{4}-\d{2}-\d{2}|\d{1,2}[./-]\d{1,2}[./-]\d{4}|"

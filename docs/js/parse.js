@@ -13,7 +13,7 @@ const BULLET = rx("^" + S + "*[-*•–]" + S + "+");
 const DOI_PATTERN = String.raw`10\.${DIGIT}{4,9}/[^${SPACE}<>"?#]+`;
 export const DOI = full(DOI_PATTERN, "i");
 // Dengeli parantezler bağlantının parçasıdır; eşi olmayan kapanış parantezi çevre metne aittir.
-const URL = rx(String.raw`https?://(?:[^${SPACE}<>"\]})(]|\([^${SPACE}<>"()]*\))+`, "gi");
+const URL = rx(String.raw`https?://(?:[^${SPACE}<>"\]})(]|\((?:[^${SPACE}<>"()]|\([^${SPACE}<>"()]*\))*\))+`, "gi");
 const LINKED_DOI = String.raw`https?://(?:dx\.)?doi\.org/([^\n]+)`;
 const ACCESS = rx(String.raw`(?:erişim(?: tarihi)?|accessed|retrieved)${S}*[:.,]?${S}*(${DIGIT}{4}-${DIGIT}{2}-${DIGIT}{2}|${DIGIT}{1,2}[./-]${DIGIT}{1,2}[./-]${DIGIT}{4}|${DIGIT}{1,2}\.?${S}+${LETTER}+\.?${S}+${DIGIT}{4}|${LETTER}+${S}+${DIGIT}{1,2},?${S}+${DIGIT}{4})`, "i");
 
