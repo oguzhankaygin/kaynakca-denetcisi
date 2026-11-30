@@ -1,18 +1,15 @@
 "use strict";
 
-// Kendi dosyalarımız ağ öncelikli; sürümü sabit Pyodide dosyaları önbellek öncelikli.
-// Denetim bir kez çalıştırıldıktan sonra sayfa internetsiz de kullanılabilir.
-const CACHE = "kaynakca-denetcisi-v3";
-const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/";
+// Uygulama dosyaları ağ öncelikli; çevrimdışıyken önbellekten sunulur.
+const CACHE = "kaynakca-denetcisi-v4";
 const DOSYALAR = ["./", "./index.html", "./app.js", "./crossref.js", "./pages.js", "./pages.css", "./style.css",
-  "./manifest.webmanifest", "./ikon.svg", "./ikon-192.png", "./ikon-512.png", "./py/manifest.json"];
+  "./manifest.webmanifest", "./ikon.svg", "./ikon-192.png", "./ikon-512.png", "./js/index.js",
+  "./js/parse.js", "./js/rules.js", "./js/crossref.js", "./js/report.js", "./js/unicode.js"];
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     await cache.addAll(DOSYALAR);
-    const adlar = await (await cache.match("./py/manifest.json")).json();
-    await cache.addAll(adlar.map(ad => "./py/kaynakca/" + ad));
     await self.skipWaiting();
   })());
 });
@@ -27,17 +24,6 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const istek = event.request;
   if (istek.method !== "GET") return;
-  if (istek.url.startsWith(PYODIDE)) {
-    event.respondWith((async () => {
-      const cache = await caches.open(CACHE);
-      const kayitli = await cache.match(istek.url);
-      if (kayitli) return kayitli;
-      const yanit = await fetch(istek);
-      if (yanit.ok) cache.put(istek.url, yanit.clone()).catch(() => {});
-      return yanit;
-    })());
-    return;
-  }
   if (new URL(istek.url).origin !== self.location.origin) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);

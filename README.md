@@ -6,13 +6,13 @@ Komut satırı ve yerel web arayüzü için Python 3.10 veya üstü yeterlidir. 
 
 ## Tarayıcıda kullan
 
-[Kaynakça Denetçisi’ni aç](https://oguzhankaygin.github.io/kaynakca-denetcisi/). Araç ücretsizdir ve kurulum gerektirmez. Kaynakçayı yapıştırıp **Denetle**’ye basın. İlk denetimde tarayıcı [Pyodide 0.27.7’yi jsDelivr’dan](https://pyodide.org/en/0.27.7/usage/downloading-and-deploying.html) yükler (yaklaşık 5,5 MB, yalnızca bir kez indirilir) ve aynı Python paketini çalıştırır. Raporu Markdown olarak indirebilir veya yazdırabilirsiniz.
+[Kaynakça Denetçisi’ni aç](https://oguzhankaygin.github.io/kaynakca-denetcisi/). Araç ücretsizdir ve kurulum gerektirmez. Kaynakçayı yapıştırıp **Denetle**’ye basın. İlk denetim ek indirme olmadan anında çalışır. Tarayıcı sürümü Python paketinin JavaScript karşılığıdır ve iki sürümün aynı sonucu verdiği parite testleriyle denetlenir. Raporu Markdown olarak indirebilir veya yazdırabilirsiniz.
 
-Telefonda tarayıcı menüsündeki **Ana ekrana ekle** (iPhone’da Paylaş → Ana Ekrana Ekle) seçeneğiyle uygulama gibi açabilirsiniz; ilk denetimden sonra internetsiz de çalışır.
+Telefonda tarayıcı menüsündeki **Ana ekrana ekle** (iPhone’da Paylaş → Ana Ekrana Ekle) seçeneğiyle uygulama gibi açabilirsiniz; bir kez açıldıktan sonra internetsiz de çalışır.
 
 Kaynakça metni denetim sırasında hiçbir sunucuya gönderilmez. Varsayılan olarak kapalı olan **DOI’leri Crossref ile karşılaştır** seçeneğini açarsanız tarayıcı yalnızca geçerli DOI’leri doğrudan Crossref’e gönderir. Bir elle doğrulama bağlantısını açarsanız bağlantıdaki arama terimi ilgili hizmete gider.
 
-GitHub Pages yayın kaynağı için **Settings → Pages** bölümünde **Deploy from a branch**, ardından `main` ve `/docs` seçeneklerini belirleyin. Python veya ortak arayüz dosyalarını değiştirdiğinizde repo kökünde `python3 -m kaynakca build-site` çalıştırarak yayın kopyalarını güncelleyin. [GitHub Pages yayın kaynağı belgeleri](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+GitHub Pages yayın kaynağı için **Settings → Pages** bölümünde **Deploy from a branch**, ardından `main` ve `/docs` seçeneklerini belirleyin. Ortak arayüz dosyalarını değiştirdiğinizde repo kökünde `python3 -m kaynakca build-site` çalıştırarak yayın kopyalarını güncelleyin. [GitHub Pages yayın kaynağı belgeleri](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## Kullanım
 
@@ -76,13 +76,16 @@ Varsayılan CLI ve web arayüzü herhangi bir dış istek yapmaz. Web sunucusu y
 
 Ayrıştırma ve stil puanları sezgiseldir. Düz metinde italik bilgisi kaybolur. Kaynak türü, birleşik soyadı, kurumsal yazar veya olağandışı tarih ve sayfa gösterimleri yanlış yorumlanabilir. Eşit sayıda stil tahmini olduğunda baskın stil bilinmeyen olarak kalır. BibTeX alanları okunur, BibTeX girdisine basılı bir stil atanmaz ve LaTeX komutları işlenmez. Metin içi eşleştirme `(Yazar, Yıl)` ve `[n]` biçimlerini kapsar. Dipnotlar ve `[1–3]` gibi numara aralıkları kapsam dışıdır.
 
-## Testler
+## Geliştirme ve testler
+
+Python kuralları denetim için doğruluk kaynağıdır. Python kurallarını değiştirdiğinizde `docs/js/` altındaki JavaScript karşılığını da güncelleyin ve `python3 tests/parite_uret.py` ile parite dosyasını yenileyin.
 
 ```sh
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
-node --test
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests
+node --test tests/*.test.mjs tests/*.test.cjs
 node --check kaynakca/static/app.js
-for script in docs/*.js; do node --check "$script"; done
+node --input-type=module --check < docs/pages.js
+for script in docs/js/*.js docs/crossref.js docs/sw.js; do node --check "$script"; done
 ```
 
 Crossref yanıtları taklit edilir ve HTTP işleyicisi ağ bağlantısı açılmadan sınanır.

@@ -12,7 +12,7 @@
   <meta name="referrer" content="no-referrer">
   <link rel="stylesheet" href="./pages.css">
   <script src="./crossref.js" defer></script>
-  <script src="./pages.js" defer></script>
+  <script type="module" src="./pages.js"></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
@@ -31,8 +31,7 @@
         DOI’leri Crossref ile karşılaştır
       </label>
       <p id="crossref-help">Bu seçeneği açarsanız kaynakça metni değil, yalnızca DOI Crossref’e gönderilir.</p>
-      <p id="indirme">İlk denetimde tarayıcı Python’u (Pyodide) bir kez indirir: yaklaşık 5,5 MB. Mobil veride Wi-Fi’yi tercih edebilirsiniz; sonraki denetimler önbellekten ve internetsiz çalışır.</p>
-      <button type="submit" aria-describedby="indirme">Denetle</button>
+      <button type="submit">Denetle</button>
     </form>
     <p id="privacy">Kaynakça metni tarayıcınızda işlenir ve hiçbir sunucuya gönderilmez. Elle doğrulama bağlantısını açarsanız bağlantıdaki arama terimi ilgili hizmete gider.</p>
     <noscript>Denetim için tarayıcınızda JavaScript’i etkinleştirin.</noscript>
@@ -43,7 +42,7 @@
     </div>
     <section id="report" aria-label="Denetim raporu"></section>
     <footer class="site-footer">
-      <p>İlk denetimden sonra sayfa internetsiz de çalışır (Crossref kontrolü hariç). · <a href="https://oguzhankaygin.github.io/turkce-yazim-denetcisi/">Türkçe Yazım Denetçisi</a> · <a href="https://oguzhankaygin.github.io/ogrenci-proje-baslangic/#araclar">Diğer ücretsiz öğrenci araçları</a></p>
+      <p>Bir kez açıldıktan sonra sayfa internetsiz de çalışır (Crossref kontrolü hariç). · <a href="https://oguzhankaygin.github.io/turkce-yazim-denetcisi/">Türkçe Yazım Denetçisi</a> · <a href="https://oguzhankaygin.github.io/ogrenci-proje-baslangic/#araclar">Diğer ücretsiz öğrenci araçları</a></p>
     </footer>
   </main>
 </body>

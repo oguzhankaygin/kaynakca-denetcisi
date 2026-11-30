@@ -14,13 +14,7 @@ class SiteTests(unittest.TestCase):
     def test_published_copies_are_current(self):
         package = ROOT / "kaynakca"
         docs = ROOT / "docs"
-        py = docs / "py"
-        names = sorted(source.name for source in package.glob("*.py"))
-        self.assertEqual(json.loads((py / "manifest.json").read_text(encoding="utf-8")), names)
-        self.assertEqual(sorted(copy.name for copy in (py / "kaynakca").glob("*.py")), names)
-        for name in names:
-            with self.subTest(name=name):
-                self.assertEqual((py / "kaynakca" / name).read_bytes(), (package / name).read_bytes())
+        self.assertFalse((docs / "py").exists())
         for name in ("app.js", "style.css"):
             with self.subTest(name=name):
                 self.assertEqual((docs / name).read_bytes(), (package / "static" / name).read_bytes())
@@ -30,12 +24,14 @@ class SiteTests(unittest.TestCase):
         docs = ROOT / "docs"
         sw = (docs / "sw.js").read_text(encoding="utf-8")
         listing = json.loads(sw.split("const DOSYALAR = ", 1)[1].split(";\n", 1)[0])
+        self.assertEqual(listing[0], "./")
+        self.assertTrue((docs / listing[0]).is_dir())
         for name in listing[1:]:
             with self.subTest(name=name):
                 self.assertTrue((docs / name).is_file())
-        pages = (docs / "pages.js").read_text(encoding="utf-8")
-        pinned = pages.split('const pyodideUrl = "', 1)[1].split('"', 1)[0]
-        self.assertIn(f'const PYODIDE = "{pinned}";', sw)
+        self.assertIn('const CACHE = "kaynakca-denetcisi-v4";', sw)
+        self.assertEqual({name for name in listing if name.startswith("./js/")},
+                         {f"./js/{path.name}" for path in (docs / "js").glob("*.js")})
 
     @patch("kaynakca.crossref.urlopen")
     def test_offline_report_and_markdown(self, request):
@@ -103,12 +99,13 @@ class ManifestTests(unittest.TestCase):
         for name in ("manifest.webmanifest", "ikon.svg", "ikon-192.png", "ikon-512.png"):
             self.assertIn(f'"./{name}"', sw)
 
-
-class DownloadNoticeTests(unittest.TestCase):
-    def test_first_audit_download_size_is_announced(self):
+    def test_pages_use_local_modules(self):
         docs = ROOT / "docs"
         index = (docs / "index.html").read_text(encoding="utf-8")
-        self.assertIn('id="indirme"', index)
-        self.assertIn('aria-describedby="indirme"', index)
-        self.assertIn("5,5 MB", index)
-        self.assertIn("5,5 MB", (docs / "pages.js").read_text(encoding="utf-8"))
+        self.assertIn('<script type="module" src="./pages.js"></script>', index)
+        self.assertNotIn('id="indirme"', index)
+        self.assertNotIn('aria-describedby="indirme"', index)
+        for path in docs.rglob("*"):
+            if path.is_file() and path.suffix in {".html", ".js", ".css", ".webmanifest", ".json", ".svg"}:
+                with self.subTest(path=path.relative_to(docs)):
+                    self.assertNotRegex(path.read_text(encoding="utf-8").lower(), r"pyodide|jsdelivr")
