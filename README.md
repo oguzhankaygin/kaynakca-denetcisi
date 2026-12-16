@@ -29,7 +29,7 @@ python3 -m kaynakca web
 
 UTF-8 düz metinde her kaynağı ayrı satıra yazın. Paragrafları boş satırla ayırabilirsiniz. Aynı kaynağın devam satırlarını girintileyin. `[1]`, `1.` ve madde işaretleri desteklenir. BibTeX, dosya uzantısından veya girişin başındaki kayıttan tanınır. Örnek künyeler, DOI’ler ve ödev metni kurgusaldır.
 
-Türkçe APA kalıpları tanınır: “(5. baskı)” ve “(Yayımlanmamış yüksek lisans tezi)” gibi notlar başlıktan ayrılır; “Erişim adresi: …” ve “… adresinden 5 Ocak 2024 tarihinde erişildi” erişim tarihi olarak okunur. Kurum yazarları (Türk Dil Kurumu, Millî Eğitim Bakanlığı) alfabetik sırada adın tamamına göre yerleştirilir. Yazarı site sahibiyle aynı olan web kaynaklarında site adı zorunlu tutulmaz.
+Türkçe APA kalıpları tanınır: “(5. baskı)” ve “(Yayımlanmamış yüksek lisans tezi)” gibi notlar başlıktan ayrılır; “(Erişim tarihi: 12.03.2024)” ve “… adresinden 5 Ocak 2024 tarihinde erişildi” erişim tarihi olarak okunur, “Erişim adresi:” etiketi site adı sayılmaz. Kurum yazarları (Türk Dil Kurumu, Millî Eğitim Bakanlığı) alfabetik sırada adın tamamına göre yerleştirilir. Yazarı site sahibiyle aynı olan web kaynaklarında site adı zorunlu tutulmaz.
 
 Terminal çıktısı renksizdir. `--md` özet tablosu ve işaretlenebilir kontrol listeleri üretir. `--json` ayrıştırılan alanları, bulguları, bağlantıları ve varsa Crossref sonucunu içerir. Çıkış kodu **1** hata düzeyinde bulgu veya okuma/ayrıştırma hatası, **0** ise hata düzeyinde bulgu olmadığını gösterir. Crossref sonuçları her kaynağın Crossref bölümünde raporlanır. Geri çekilme gibi hata düzeyindeki Crossref bulguları da özet sayılarına ve çıkış koduna yansımaz.
 
