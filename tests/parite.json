@@ -2306,6 +2306,314 @@
     },
     {
       "name": "python-testi-21",
+      "text": "Zeki, A. (2020). Kurgu. Örnek Yay.\nAnkara Kurgu Kurumu. (2021). Kurgu iki. Örnek Yay.\n",
+      "dois": {
+        "value": {}
+      },
+      "audit": {
+        "value": {
+          "report": {
+            "notice": "Biçim denetimi ve DOI meta verisi karşılaştırması kaynak gerçekliğini kanıtlamaz.",
+            "crossref_enabled": false,
+            "summary": {
+              "references": 2,
+              "style": "APA 7",
+              "hata": 0,
+              "uyari": 1,
+              "bilgi": 0
+            },
+            "findings": [],
+            "references": [
+              {
+                "raw": "Zeki, A. (2020). Kurgu. Örnek Yay.",
+                "authors": [
+                  "Zeki, A."
+                ],
+                "year": 2020,
+                "title": "Kurgu",
+                "source": "Örnek Yay",
+                "volume": "",
+                "issue": "",
+                "pages": "",
+                "doi": "",
+                "url": "",
+                "access_date": "",
+                "style": "APA 7",
+                "confidence": 0.95,
+                "number": null,
+                "kind": "",
+                "language": "",
+                "author_text": "Zeki, A.",
+                "doi_from_url": false,
+                "index": 1,
+                "findings": [],
+                "links": {
+                  "Google Scholar": "https://scholar.google.com/scholar?q=Kurgu",
+                  "Crossref": "https://search.crossref.org/?q=Kurgu",
+                  "TR Dizin": "https://search.trdizin.gov.tr/tr/yayin/ara",
+                  "YÖK Tez": "https://tez.yok.gov.tr/UlusalTezMerkezi/"
+                },
+                "crossref": null
+              },
+              {
+                "raw": "Ankara Kurgu Kurumu. (2021). Kurgu iki. Örnek Yay.",
+                "authors": [
+                  "Ankara Kurgu Kurumu."
+                ],
+                "year": 2021,
+                "title": "Kurgu iki",
+                "source": "Örnek Yay",
+                "volume": "",
+                "issue": "",
+                "pages": "",
+                "doi": "",
+                "url": "",
+                "access_date": "",
+                "style": "APA 7",
+                "confidence": 0.95,
+                "number": null,
+                "kind": "",
+                "language": "",
+                "author_text": "Ankara Kurgu Kurumu.",
+                "doi_from_url": false,
+                "index": 2,
+                "findings": [
+                  {
+                    "code": "ALFABETIK_SIRA",
+                    "severity": "uyari",
+                    "message": "İlk yazar kaynakça sırasına uymuyor.",
+                    "suggestion": "Kaynakları ilk yazarın soyadına göre sıralayın.",
+                    "reference": 2
+                  }
+                ],
+                "links": {
+                  "Google Scholar": "https://scholar.google.com/scholar?q=Kurgu+iki",
+                  "Crossref": "https://search.crossref.org/?q=Kurgu+iki",
+                  "TR Dizin": "https://search.trdizin.gov.tr/tr/yayin/ara",
+                  "YÖK Tez": "https://tez.yok.gov.tr/UlusalTezMerkezi/"
+                },
+                "crossref": null
+              }
+            ]
+          },
+          "markdown": "# Kaynakça denetim raporu\n\nBiçim denetimi ve DOI meta verisi karşılaştırması kaynak gerçekliğini kanıtlamaz.\nCrossref: kapalı\n\n| Kaynak | Baskın stil | Hata | Uyarı | Bilgi |\n| ---: | --- | ---: | ---: | ---: |\n| 2 | APA 7 | 0 | 1 | 0 |\n\n## 1. Kurgu\n\nStil tahmini: APA 7 (95%)\n\nBiçim bulgusu yok.\n\nElle doğrulama kontrol listesi\n\n- [ ] [Google Scholar](<https://scholar.google.com/scholar?q=Kurgu>)\n- [ ] [Crossref](<https://search.crossref.org/?q=Kurgu>)\n- [ ] [TR Dizin](<https://search.trdizin.gov.tr/tr/yayin/ara>)\n- [ ] [YÖK Tez](<https://tez.yok.gov.tr/UlusalTezMerkezi/>)\n\n## 2. Kurgu iki\n\nStil tahmini: APA 7 (95%)\n\n- [uyari] ALFABETIK_SIRA — İlk yazar kaynakça sırasına uymuyor\\. Öneri: Kaynakları ilk yazarın soyadına göre sıralayın\\.\n\nElle doğrulama kontrol listesi\n\n- [ ] [Google Scholar](<https://scholar.google.com/scholar?q=Kurgu+iki>)\n- [ ] [Crossref](<https://search.crossref.org/?q=Kurgu+iki>)\n- [ ] [TR Dizin](<https://search.trdizin.gov.tr/tr/yayin/ara>)\n- [ ] [YÖK Tez](<https://tez.yok.gov.tr/UlusalTezMerkezi/>)"
+        }
+      }
+    },
+    {
+      "name": "python-testi-22",
+      "text": "Akın, A. (2019). Kurgusal erteleme. Örnek Eğitim Dergisi, 4(2), 15-30.\nDemir, C. (2020). Kurgusal kaygı (Yayımlanmamış yüksek lisans tezi). Örnek Üniversitesi, Ankara.\nKaya, D. (2018). Kurgusal psikoloji (5. baskı). Ankara: Örnek Yayınları.\nKurgu Eğitim Kurumu. (2023). Kurgusal program. Erişim adresi: https://ornek.gov.tr/program (Erişim tarihi: 12.03.2024)\nÖrnek Dil Kurumu. (2024). Kurgusal kılavuz. https://ornek.org.tr/ adresinden 5 Ocak 2024 tarihinde erişildi.\nŞahin, F. (2021). Kurgusal memnuniyet. İçinde M. Aydın (Ed.), Kurgusal konular (ss. 112-130). İstanbul: Örnek Yayıncılık.\n",
+      "dois": {
+        "value": {}
+      },
+      "audit": {
+        "value": {
+          "report": {
+            "notice": "Biçim denetimi ve DOI meta verisi karşılaştırması kaynak gerçekliğini kanıtlamaz.",
+            "crossref_enabled": false,
+            "summary": {
+              "references": 6,
+              "style": "APA 7",
+              "hata": 0,
+              "uyari": 0,
+              "bilgi": 0
+            },
+            "findings": [],
+            "references": [
+              {
+                "raw": "Akın, A. (2019). Kurgusal erteleme. Örnek Eğitim Dergisi, 4(2), 15-30.",
+                "authors": [
+                  "Akın, A."
+                ],
+                "year": 2019,
+                "title": "Kurgusal erteleme",
+                "source": "Örnek Eğitim Dergisi",
+                "volume": "4",
+                "issue": "2",
+                "pages": "15-30",
+                "doi": "",
+                "url": "",
+                "access_date": "",
+                "style": "APA 7",
+                "confidence": 0.95,
+                "number": null,
+                "kind": "",
+                "language": "",
+                "author_text": "Akın, A.",
+                "doi_from_url": false,
+                "index": 1,
+                "findings": [],
+                "links": {
+                  "Google Scholar": "https://scholar.google.com/scholar?q=Kurgusal+erteleme",
+                  "Crossref": "https://search.crossref.org/?q=Kurgusal+erteleme",
+                  "TR Dizin": "https://search.trdizin.gov.tr/tr/yayin/ara",
+                  "YÖK Tez": "https://tez.yok.gov.tr/UlusalTezMerkezi/"
+                },
+                "crossref": null
+              },
+              {
+                "raw": "Demir, C. (2020). Kurgusal kaygı (Yayımlanmamış yüksek lisans tezi). Örnek Üniversitesi, Ankara.",
+                "authors": [
+                  "Demir, C."
+                ],
+                "year": 2020,
+                "title": "Kurgusal kaygı",
+                "source": "Örnek Üniversitesi, Ankara",
+                "volume": "",
+                "issue": "",
+                "pages": "",
+                "doi": "",
+                "url": "",
+                "access_date": "",
+                "style": "APA 7",
+                "confidence": 0.95,
+                "number": null,
+                "kind": "",
+                "language": "",
+                "author_text": "Demir, C.",
+                "doi_from_url": false,
+                "index": 2,
+                "findings": [],
+                "links": {
+                  "Google Scholar": "https://scholar.google.com/scholar?q=Kurgusal+kayg%C4%B1",
+                  "Crossref": "https://search.crossref.org/?q=Kurgusal+kayg%C4%B1",
+                  "TR Dizin": "https://search.trdizin.gov.tr/tr/yayin/ara",
+                  "YÖK Tez": "https://tez.yok.gov.tr/UlusalTezMerkezi/"
+                },
+                "crossref": null
+              },
+              {
+                "raw": "Kaya, D. (2018). Kurgusal psikoloji (5. baskı). Ankara: Örnek Yayınları.",
+                "authors": [
+                  "Kaya, D."
+                ],
+                "year": 2018,
+                "title": "Kurgusal psikoloji",
+                "source": "Ankara: Örnek Yayınları",
+                "volume": "",
+                "issue": "",
+                "pages": "",
+                "doi": "",
+                "url": "",
+                "access_date": "",
+                "style": "APA 7",
+                "confidence": 0.95,
+                "number": null,
+                "kind": "",
+                "language": "",
+                "author_text": "Kaya, D.",
+                "doi_from_url": false,
+                "index": 3,
+                "findings": [],
+                "links": {
+                  "Google Scholar": "https://scholar.google.com/scholar?q=Kurgusal+psikoloji",
+                  "Crossref": "https://search.crossref.org/?q=Kurgusal+psikoloji",
+                  "TR Dizin": "https://search.trdizin.gov.tr/tr/yayin/ara",
+                  "YÖK Tez": "https://tez.yok.gov.tr/UlusalTezMerkezi/"
+                },
+                "crossref": null
+              },
+              {
+                "raw": "Kurgu Eğitim Kurumu. (2023). Kurgusal program. Erişim adresi: https://ornek.gov.tr/program (Erişim tarihi: 12.03.2024)",
+                "authors": [
+                  "Kurgu Eğitim Kurumu."
+                ],
+                "year": 2023,
+                "title": "Kurgusal program",
+                "source": "",
+                "volume": "",
+                "issue": "",
+                "pages": "",
+                "doi": "",
+                "url": "https://ornek.gov.tr/program",
+                "access_date": "12.03.2024",
+                "style": "APA 7",
+                "confidence": 0.95,
+                "number": null,
+                "kind": "web",
+                "language": "",
+                "author_text": "Kurgu Eğitim Kurumu.",
+                "doi_from_url": false,
+                "index": 4,
+                "findings": [],
+                "links": {
+                  "Google Scholar": "https://scholar.google.com/scholar?q=Kurgusal+program",
+                  "Crossref": "https://search.crossref.org/?q=Kurgusal+program",
+                  "TR Dizin": "https://search.trdizin.gov.tr/tr/yayin/ara",
+                  "YÖK Tez": "https://tez.yok.gov.tr/UlusalTezMerkezi/"
+                },
+                "crossref": null
+              },
+              {
+                "raw": "Örnek Dil Kurumu. (2024). Kurgusal kılavuz. https://ornek.org.tr/ adresinden 5 Ocak 2024 tarihinde erişildi.",
+                "authors": [
+                  "Örnek Dil Kurumu."
+                ],
+                "year": 2024,
+                "title": "Kurgusal kılavuz",
+                "source": "",
+                "volume": "",
+                "issue": "",
+                "pages": "",
+                "doi": "",
+                "url": "https://ornek.org.tr/",
+                "access_date": "5 Ocak 2024",
+                "style": "APA 7",
+                "confidence": 0.95,
+                "number": null,
+                "kind": "web",
+                "language": "",
+                "author_text": "Örnek Dil Kurumu.",
+                "doi_from_url": false,
+                "index": 5,
+                "findings": [],
+                "links": {
+                  "Google Scholar": "https://scholar.google.com/scholar?q=Kurgusal+k%C4%B1lavuz",
+                  "Crossref": "https://search.crossref.org/?q=Kurgusal+k%C4%B1lavuz",
+                  "TR Dizin": "https://search.trdizin.gov.tr/tr/yayin/ara",
+                  "YÖK Tez": "https://tez.yok.gov.tr/UlusalTezMerkezi/"
+                },
+                "crossref": null
+              },
+              {
+                "raw": "Şahin, F. (2021). Kurgusal memnuniyet. İçinde M. Aydın (Ed.), Kurgusal konular (ss. 112-130). İstanbul: Örnek Yayıncılık.",
+                "authors": [
+                  "Şahin, F."
+                ],
+                "year": 2021,
+                "title": "Kurgusal memnuniyet",
+                "source": "İçinde M. Aydın (Ed.), Kurgusal konular (ss. 112-130). İstanbul: Örnek Yayıncılık",
+                "volume": "",
+                "issue": "",
+                "pages": "",
+                "doi": "",
+                "url": "",
+                "access_date": "",
+                "style": "APA 7",
+                "confidence": 0.95,
+                "number": null,
+                "kind": "",
+                "language": "",
+                "author_text": "Şahin, F.",
+                "doi_from_url": false,
+                "index": 6,
+                "findings": [],
+                "links": {
+                  "Google Scholar": "https://scholar.google.com/scholar?q=Kurgusal+memnuniyet",
+                  "Crossref": "https://search.crossref.org/?q=Kurgusal+memnuniyet",
+                  "TR Dizin": "https://search.trdizin.gov.tr/tr/yayin/ara",
+                  "YÖK Tez": "https://tez.yok.gov.tr/UlusalTezMerkezi/"
+                },
+                "crossref": null
+              }
+            ]
+          },
+          "markdown": "# Kaynakça denetim raporu\n\nBiçim denetimi ve DOI meta verisi karşılaştırması kaynak gerçekliğini kanıtlamaz.\nCrossref: kapalı\n\n| Kaynak | Baskın stil | Hata | Uyarı | Bilgi |\n| ---: | --- | ---: | ---: | ---: |\n| 6 | APA 7 | 0 | 0 | 0 |\n\n## 1. Kurgusal erteleme\n\nStil tahmini: APA 7 (95%)\n\nBiçim bulgusu yok.\n\nElle doğrulama kontrol listesi\n\n- [ ] [Google Scholar](<https://scholar.google.com/scholar?q=Kurgusal+erteleme>)\n- [ ] [Crossref](<https://search.crossref.org/?q=Kurgusal+erteleme>)\n- [ ] [TR Dizin](<https://search.trdizin.gov.tr/tr/yayin/ara>)\n- [ ] [YÖK Tez](<https://tez.yok.gov.tr/UlusalTezMerkezi/>)\n\n## 2. Kurgusal kaygı\n\nStil tahmini: APA 7 (95%)\n\nBiçim bulgusu yok.\n\nElle doğrulama kontrol listesi\n\n- [ ] [Google Scholar](<https://scholar.google.com/scholar?q=Kurgusal+kayg%C4%B1>)\n- [ ] [Crossref](<https://search.crossref.org/?q=Kurgusal+kayg%C4%B1>)\n- [ ] [TR Dizin](<https://search.trdizin.gov.tr/tr/yayin/ara>)\n- [ ] [YÖK Tez](<https://tez.yok.gov.tr/UlusalTezMerkezi/>)\n\n## 3. Kurgusal psikoloji\n\nStil tahmini: APA 7 (95%)\n\nBiçim bulgusu yok.\n\nElle doğrulama kontrol listesi\n\n- [ ] [Google Scholar](<https://scholar.google.com/scholar?q=Kurgusal+psikoloji>)\n- [ ] [Crossref](<https://search.crossref.org/?q=Kurgusal+psikoloji>)\n- [ ] [TR Dizin](<https://search.trdizin.gov.tr/tr/yayin/ara>)\n- [ ] [YÖK Tez](<https://tez.yok.gov.tr/UlusalTezMerkezi/>)\n\n## 4. Kurgusal program\n\nStil tahmini: APA 7 (95%)\n\nBiçim bulgusu yok.\n\nElle doğrulama kontrol listesi\n\n- [ ] [Google Scholar](<https://scholar.google.com/scholar?q=Kurgusal+program>)\n- [ ] [Crossref](<https://search.crossref.org/?q=Kurgusal+program>)\n- [ ] [TR Dizin](<https://search.trdizin.gov.tr/tr/yayin/ara>)\n- [ ] [YÖK Tez](<https://tez.yok.gov.tr/UlusalTezMerkezi/>)\n\n## 5. Kurgusal kılavuz\n\nStil tahmini: APA 7 (95%)\n\nBiçim bulgusu yok.\n\nElle doğrulama kontrol listesi\n\n- [ ] [Google Scholar](<https://scholar.google.com/scholar?q=Kurgusal+k%C4%B1lavuz>)\n- [ ] [Crossref](<https://search.crossref.org/?q=Kurgusal+k%C4%B1lavuz>)\n- [ ] [TR Dizin](<https://search.trdizin.gov.tr/tr/yayin/ara>)\n- [ ] [YÖK Tez](<https://tez.yok.gov.tr/UlusalTezMerkezi/>)\n\n## 6. Kurgusal memnuniyet\n\nStil tahmini: APA 7 (95%)\n\nBiçim bulgusu yok.\n\nElle doğrulama kontrol listesi\n\n- [ ] [Google Scholar](<https://scholar.google.com/scholar?q=Kurgusal+memnuniyet>)\n- [ ] [Crossref](<https://search.crossref.org/?q=Kurgusal+memnuniyet>)\n- [ ] [TR Dizin](<https://search.trdizin.gov.tr/tr/yayin/ara>)\n- [ ] [YÖK Tez](<https://tez.yok.gov.tr/UlusalTezMerkezi/>)"
+        }
+      }
+    },
+    {
+      "name": "python-testi-23",
       "text": "Işık, A. (2022). Kurgusal iz. Örnek Yay. doi:10.0000/ornek.iz\nIşık, A. (2023). Kurgusal iz. Örnek Yay. doi:10.0000/ORNEK.IZ\nIşık, A. (2022). Kurgusal iz. Örnek Yay. doi:10.0000/yok\nIşık, A. (2022). Kurgusal iz. Örnek Yay. doi:10.0000/ag\nIşık, A. (2022). Kurgusal iz. Örnek Yay. doi:10.0000/yanit\nIşık, A. (2022). Kurgusal iz. Örnek Yay. doi:10.0000/limit\nIşık, A. (2022). Kurgusal iz. Örnek Yay. doi:bozuk",
       "dois": {
         "value": {
@@ -2616,7 +2924,7 @@
       }
     },
     {
-      "name": "python-testi-22",
+      "name": "python-testi-24",
       "text": "% Bu kayıtların tümü kurgusaldır.\n@article{ornek-atlas,\n  author = {Örnek, A. and Örnek, B.},\n  title = {Kurgusal {Şehir} Atlası},\n  journal = {Örnek Dergisi},\n  year = {2022},\n  volume = {4},\n  number = {2},\n  pages = {12--19},\n  doi = {10.0000/ornek.atlas},\n  langid = {turkish}\n}\n@online{ornek-arsiv,\n  author = {Örnek, E.},\n  title = {Kurgusal Veri Arşivi},\n  organization = {Örnek Çevrimiçi Arşivi},\n  year = {2024},\n  url = {https://example.invalid/kurgu},\n  urldate = {2024-11-01}\n}\n",
       "dois": {
         "value": {
@@ -23228,7 +23536,7 @@
             "summary": {
               "references": 1,
               "style": "APA 7",
-              "hata": 1,
+              "hata": 0,
               "uyari": 1,
               "bilgi": 0
             },
@@ -23258,13 +23566,6 @@
                 "index": 1,
                 "findings": [
                   {
-                    "code": "EKSIK_SOURCE",
-                    "severity": "hata",
-                    "message": "Dergi, yayınevi veya site adı eksik.",
-                    "suggestion": "Dergi, yayınevi veya site adı bilgisini kaynağın künyesinden ekleyin.",
-                    "reference": 1
-                  },
-                  {
                     "code": "ERISIM_TARIHI",
                     "severity": "uyari",
                     "message": "Web kaynağında erişim tarihi eksik.",
@@ -23282,7 +23583,7 @@
               }
             ]
           },
-          "markdown": "# Kaynakça denetim raporu\n\nBiçim denetimi ve DOI meta verisi karşılaştırması kaynak gerçekliğini kanıtlamaz.\nCrossref: kapalı\n\n| Kaynak | Baskın stil | Hata | Uyarı | Bilgi |\n| ---: | --- | ---: | ---: | ---: |\n| 1 | APA 7 | 1 | 1 | 0 |\n\n## 1. Kurgusal iz\n\nStil tahmini: APA 7 (95%)\n\n- [hata] EKSIK_SOURCE — Dergi, yayınevi veya site adı eksik\\. Öneri: Dergi, yayınevi veya site adı bilgisini kaynağın künyesinden ekleyin\\.\n- [uyari] ERISIM_TARIHI — Web kaynağında erişim tarihi eksik\\. Öneri: Kaynağa eriştiğiniz tarihi ekleyin\\.\n\nElle doğrulama kontrol listesi\n\n- [ ] [Google Scholar](<https://scholar.google.com/scholar?q=Kurgusal+iz>)\n- [ ] [Crossref](<https://search.crossref.org/?q=Kurgusal+iz>)\n- [ ] [TR Dizin](<https://search.trdizin.gov.tr/tr/yayin/ara>)\n- [ ] [YÖK Tez](<https://tez.yok.gov.tr/UlusalTezMerkezi/>)"
+          "markdown": "# Kaynakça denetim raporu\n\nBiçim denetimi ve DOI meta verisi karşılaştırması kaynak gerçekliğini kanıtlamaz.\nCrossref: kapalı\n\n| Kaynak | Baskın stil | Hata | Uyarı | Bilgi |\n| ---: | --- | ---: | ---: | ---: |\n| 1 | APA 7 | 0 | 1 | 0 |\n\n## 1. Kurgusal iz\n\nStil tahmini: APA 7 (95%)\n\n- [uyari] ERISIM_TARIHI — Web kaynağında erişim tarihi eksik\\. Öneri: Kaynağa eriştiğiniz tarihi ekleyin\\.\n\nElle doğrulama kontrol listesi\n\n- [ ] [Google Scholar](<https://scholar.google.com/scholar?q=Kurgusal+iz>)\n- [ ] [Crossref](<https://search.crossref.org/?q=Kurgusal+iz>)\n- [ ] [TR Dizin](<https://search.trdizin.gov.tr/tr/yayin/ara>)\n- [ ] [YÖK Tez](<https://tez.yok.gov.tr/UlusalTezMerkezi/>)"
         }
       }
     },
@@ -23312,8 +23613,8 @@
                   "Işık, A."
                 ],
                 "year": 2022,
-                "title": "Kurgusal iz (bkz",
-                "source": ")",
+                "title": "Kurgusal iz (bkz. )",
+                "source": "",
                 "volume": "",
                 "issue": "",
                 "pages": "",
@@ -23338,8 +23639,8 @@
                   }
                 ],
                 "links": {
-                  "Google Scholar": "https://scholar.google.com/scholar?q=Kurgusal+iz+%28bkz",
-                  "Crossref": "https://search.crossref.org/?q=Kurgusal+iz+%28bkz",
+                  "Google Scholar": "https://scholar.google.com/scholar?q=Kurgusal+iz+%28bkz.+%29",
+                  "Crossref": "https://search.crossref.org/?q=Kurgusal+iz+%28bkz.+%29",
                   "TR Dizin": "https://search.trdizin.gov.tr/tr/yayin/ara",
                   "YÖK Tez": "https://tez.yok.gov.tr/UlusalTezMerkezi/"
                 },
@@ -23347,7 +23648,7 @@
               }
             ]
           },
-          "markdown": "# Kaynakça denetim raporu\n\nBiçim denetimi ve DOI meta verisi karşılaştırması kaynak gerçekliğini kanıtlamaz.\nCrossref: kapalı\n\n| Kaynak | Baskın stil | Hata | Uyarı | Bilgi |\n| ---: | --- | ---: | ---: | ---: |\n| 1 | APA 7 | 0 | 1 | 0 |\n\n## 1. Kurgusal iz \\(bkz\n\nStil tahmini: APA 7 (95%)\n\n- [uyari] ERISIM_TARIHI — Web kaynağında erişim tarihi eksik\\. Öneri: Kaynağa eriştiğiniz tarihi ekleyin\\.\n\nElle doğrulama kontrol listesi\n\n- [ ] [Google Scholar](<https://scholar.google.com/scholar?q=Kurgusal+iz+%28bkz>)\n- [ ] [Crossref](<https://search.crossref.org/?q=Kurgusal+iz+%28bkz>)\n- [ ] [TR Dizin](<https://search.trdizin.gov.tr/tr/yayin/ara>)\n- [ ] [YÖK Tez](<https://tez.yok.gov.tr/UlusalTezMerkezi/>)"
+          "markdown": "# Kaynakça denetim raporu\n\nBiçim denetimi ve DOI meta verisi karşılaştırması kaynak gerçekliğini kanıtlamaz.\nCrossref: kapalı\n\n| Kaynak | Baskın stil | Hata | Uyarı | Bilgi |\n| ---: | --- | ---: | ---: | ---: |\n| 1 | APA 7 | 0 | 1 | 0 |\n\n## 1. Kurgusal iz \\(bkz\\. \\)\n\nStil tahmini: APA 7 (95%)\n\n- [uyari] ERISIM_TARIHI — Web kaynağında erişim tarihi eksik\\. Öneri: Kaynağa eriştiğiniz tarihi ekleyin\\.\n\nElle doğrulama kontrol listesi\n\n- [ ] [Google Scholar](<https://scholar.google.com/scholar?q=Kurgusal+iz+%28bkz.+%29>)\n- [ ] [Crossref](<https://search.crossref.org/?q=Kurgusal+iz+%28bkz.+%29>)\n- [ ] [TR Dizin](<https://search.trdizin.gov.tr/tr/yayin/ara>)\n- [ ] [YÖK Tez](<https://tez.yok.gov.tr/UlusalTezMerkezi/>)"
         }
       }
     },

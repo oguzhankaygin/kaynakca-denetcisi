@@ -74,3 +74,32 @@ class DoiDuplicateTest(unittest.TestCase):
         found = [f for f in audit(parse(text)) if f.code == "DOI_YINELENEN"]
         self.assertEqual([f.reference for f in found], [2])
 
+
+
+class TurkishApaTests(unittest.TestCase):
+    TEXT = (
+        "Akın, A. (2019). Kurgusal erteleme. Örnek Eğitim Dergisi, 4(2), 15-30.\n"
+        "Demir, C. (2020). Kurgusal kaygı (Yayımlanmamış yüksek lisans tezi). Örnek Üniversitesi, Ankara.\n"
+        "Kaya, D. (2018). Kurgusal psikoloji (5. baskı). Ankara: Örnek Yayınları.\n"
+        "Kurgu Eğitim Kurumu. (2023). Kurgusal program. Erişim adresi: https://ornek.gov.tr/program "
+        "(Erişim tarihi: 12.03.2024)\n"
+        "Örnek Dil Kurumu. (2024). Kurgusal kılavuz. https://ornek.org.tr/ adresinden 5 Ocak 2024 "
+        "tarihinde erişildi.\n"
+        "Şahin, F. (2021). Kurgusal memnuniyet. İçinde M. Aydın (Ed.), Kurgusal konular (ss. 112-130). "
+        "İstanbul: Örnek Yayıncılık.\n"
+    )
+
+    def test_turkish_apa_notes_access_dates_and_corporate_order(self):
+        refs = parse(self.TEXT)
+        self.assertEqual([ref.title for ref in refs], [
+            "Kurgusal erteleme", "Kurgusal kaygı", "Kurgusal psikoloji", "Kurgusal program",
+            "Kurgusal kılavuz", "Kurgusal memnuniyet"])
+        self.assertEqual(refs[2].source, "Ankara: Örnek Yayınları")
+        self.assertEqual([refs[3].access_date, refs[4].access_date], ["12.03.2024", "5 Ocak 2024"])
+        self.assertEqual([refs[3].source, refs[4].source], ["", ""])
+        self.assertEqual(codes(refs), set())
+
+    def test_corporate_author_sorted_by_full_name(self):
+        refs = parse("Zeki, A. (2020). Kurgu. Örnek Yay.\n"
+                     "Ankara Kurgu Kurumu. (2021). Kurgu iki. Örnek Yay.\n")
+        self.assertIn("ALFABETIK_SIRA", codes(refs))

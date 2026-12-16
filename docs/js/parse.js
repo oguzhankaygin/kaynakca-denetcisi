@@ -17,6 +17,12 @@ const URL = rx(String.raw`https?://(?:[^${SPACE}<>"\]})(]|\((?:[^${SPACE}<>"()]|
 const LINKED_DOI = String.raw`https?://(?:dx\.)?doi\.org/([^\n]+)`;
 const ACCESS = rx(String.raw`(?:erişim(?: tarihi)?|accessed|retrieved)${S}*[:.,]?${S}*(${DIGIT}{4}-${DIGIT}{2}-${DIGIT}{2}|${DIGIT}{1,2}[./-]${DIGIT}{1,2}[./-]${DIGIT}{4}|${DIGIT}{1,2}\.?${S}+${LETTER}+\.?${S}+${DIGIT}{4}|${LETTER}+${S}+${DIGIT}{1,2},?${S}+${DIGIT}{4})`, "i");
 
+// APA Türkçe kalıbı: "… adresinden 5 Ocak 2024 tarihinde erişildi."
+const ACCESS_TR = rx(String.raw`(${DIGIT}{4}-${DIGIT}{2}-${DIGIT}{2}|${DIGIT}{1,2}[./-]${DIGIT}{1,2}[./-]${DIGIT}{4}|${DIGIT}{1,2}\.?${S}+${LETTER}+${S}+${DIGIT}{4})${S}+tarihinde${S}+erişil${LETTER}*`, "i");
+const SOURCE_LABEL = rx(String.raw`(?:erişim adresi|adresinden|retrieved from|available (?:at|from))${S}*:?|\(${S}*\)`, "gi");
+// Başlık sonundaki baskı ve tez notları aramayı bozar: "(5. baskı)", "(Yayımlanmamış yüksek lisans tezi)".
+const TITLE_NOTE = rx(String.raw`${S}*[(\[][^()\[\]]*(?:baskı|bs\.|ed\.|edition|tez|thesis|dissertation)[^()\[\]]*[)\]]${END}`, "i");
+
 function reference(raw) {
   return {
     raw, authors: [], year: null, title: "", source: "", volume: "", issue: "",
@@ -31,6 +37,12 @@ export const exactNumbers = new WeakMap();
 export function normalize(value) {
   const folded = casefold(value.normalize("NFC").replace(/[Iİı]/gu, "i"));
   return (folded.match(/[\p{L}\p{N}]+/gu) ?? []).join(" ");
+}
+
+// Sıralama anahtarı: kişi için soyadı, kurum yazarı için adın tamamı.
+export function sortName(author) {
+  if (author.includes(",") || rx(String.raw`(?:^|${S})${LETTER}\.`).test(author)) return surname(author);
+  return normalize(author);
 }
 
 export function surname(author) {
@@ -75,6 +87,9 @@ function period(value) {
       }
       length++;
     }
+    const prefix = value.slice(0, match.index);
+    const count = char => prefix.split(char).length - 1;
+    if (count("(") > count(")") || count("[") > count("]")) continue;
     if (length === 1 || (length && abbreviations.has(casefold(value.slice(start, match.index))))) continue;
     return [strip(value.slice(0, match.index)), strip(value.slice(match.index + 1))];
   }
@@ -127,7 +142,7 @@ function plain(raw) {
     ref.doi_from_url = false;
     raw = raw.slice(0, doi.index) + raw.slice(doi.index + doi[0].length);
   }
-  const access = ACCESS.exec(raw);
+  const access = ACCESS.exec(raw) ?? ACCESS_TR.exec(raw);
   if (access) {
     ref.access_date = access[1];
     raw = raw.slice(0, access.index) + raw.slice(access.index + access[0].length);
@@ -178,6 +193,8 @@ function plain(raw) {
     ref.year = Number(year[0].slice(0, 4));
     source = source.replace(rx("(?:[, (]|^)" + ref.year + "[a-z]?(?![" + WORD + "])\\)?", "g"), "");
   }
+  ref.title = ref.title.replace(TITLE_NOTE, "");
+  source = source.replace(SOURCE_LABEL, "");
   ref.authors = authors(ref.author_text, ref.style);
   metadata(ref, stripChars(source, " .,;"));
   if (ref.url && !ref.doi && !ref.volume && !ref.pages) ref.kind = "web";

@@ -1,4 +1,4 @@
-import {APA, DOI, IEEE, MLA, UNKNOWN, YEAR, exactNumbers, normalize, surname} from "./parse.js";
+import {APA, DOI, IEEE, MLA, UNKNOWN, YEAR, exactNumbers, normalize, sortName, surname} from "./parse.js";
 import {BOUNDARY, DIGIT, LETTER, SPACE, full, integer, rx, strip, unquote} from "./unicode.js";
 
 const S = "[" + SPACE + "]";
@@ -94,7 +94,8 @@ export function audit(references, document = null, year = new Date().getFullYear
     const index = offset + 1;
     for (const [field, label] of [["year", "Yıl"], ["title", "Başlık"], ["authors", "Yazar"],
       ["source", "Dergi, yayınevi veya site adı"]]) {
-      if (!(field === "authors" ? ref.authors.length : ref[field])) {
+      // APA 7: site adı yazarla aynıysa yazılmaz; web kaynağında URL yeterli.
+      if (!(field === "authors" ? ref.authors.length : ref[field]) && !(field === "source" && ref.kind === "web")) {
         add("EKSIK_" + field.toUpperCase(), "hata", label + " eksik.",
           label + " bilgisini kaynağın künyesinden ekleyin.", index);
       }
@@ -157,7 +158,7 @@ export function audit(references, document = null, year = new Date().getFullYear
         "Kaynağa eriştiğiniz tarihi ekleyin.", index);
     }
     if ([APA, MLA].includes(style) && ref.authors.length) {
-      const collation = collationKey(surname(ref.authors[0]));
+      const collation = collationKey(sortName(ref.authors[0]));
       if (lastAuthor.length && precedes(collation, lastAuthor)) {
         add("ALFABETIK_SIRA", "uyari", "İlk yazar kaynakça sırasına uymuyor.",
           "Kaynakları ilk yazarın soyadına göre sıralayın.", index);

@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from datetime import date
 from urllib.parse import unquote
 
-from .parse import APA, DOI, IEEE, MLA, UNKNOWN, YEAR, normalize, surname
+from .parse import APA, DOI, IEEE, MLA, UNKNOWN, YEAR, normalize, sort_name, surname
 
 
 @dataclass
@@ -79,7 +79,8 @@ def audit(references, document=None):
     for index, ref in enumerate(references, 1):
         for field, label in (("year", "Yıl"), ("title", "Başlık"), ("authors", "Yazar"),
                              ("source", "Dergi, yayınevi veya site adı")):
-            if not getattr(ref, field):
+            # APA 7: site adı yazarla aynıysa yazılmaz; web kaynağında URL yeterli.
+            if not getattr(ref, field) and not (field == "source" and ref.kind == "web"):
                 add("EKSIK_" + field.upper(), "hata", f"{label} eksik.",
                     f"{label} bilgisini kaynağın künyesinden ekleyin.", index)
         if ref.doi and not DOI.fullmatch(ref.doi):
@@ -125,7 +126,7 @@ def audit(references, document=None):
             add("ERISIM_TARIHI", "uyari", "Web kaynağında erişim tarihi eksik.",
                 "Kaynağa eriştiğiniz tarihi ekleyin.", index)
         if style in {APA, MLA} and ref.authors:
-            author = surname(ref.authors[0])
+            author = sort_name(ref.authors[0])
             alphabet = "abcçdefgğhijklmnoöpqrsştuüvwxyz"
             collation = tuple(alphabet.index(char) if char in alphabet else ord(char) + 100
                               for char in author)

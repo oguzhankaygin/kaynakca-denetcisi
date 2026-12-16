@@ -23,6 +23,15 @@ ACCESS = re.compile(
     r"(\d{4}-\d{2}-\d{2}|\d{1,2}[./-]\d{1,2}[./-]\d{4}|"
     r"\d{1,2}\.?\s+[^\W\d_]+\.?\s+\d{4}|[^\W\d_]+\s+\d{1,2},?\s+\d{4})", re.I
 )
+# APA Türkçe kalıbı: "… adresinden 5 Ocak 2024 tarihinde erişildi."
+ACCESS_TR = re.compile(
+    r"(\d{4}-\d{2}-\d{2}|\d{1,2}[./-]\d{1,2}[./-]\d{4}|\d{1,2}\.?\s+[^\W\d_]+\s+\d{4})"
+    r"\s+tarihinde\s+erişil[^\W\d_]*", re.I
+)
+SOURCE_LABEL = re.compile(r"(?:erişim adresi|adresinden|retrieved from|available (?:at|from))\s*:?|\(\s*\)", re.I)
+# Başlık sonundaki baskı ve tez notları aramayı bozar: "(5. baskı)", "(Yayımlanmamış yüksek lisans tezi)".
+TITLE_NOTE = re.compile(
+    r"\s*[(\[][^()\[\]]*(?:baskı|bs\.|ed\.|edition|tez|thesis|dissertation)[^()\[\]]*[)\]]$", re.I)
 
 
 @dataclass
@@ -50,6 +59,13 @@ class Reference:
 def normalize(value):
     value = unicodedata.normalize("NFC", value).translate(str.maketrans("Iİı", "iii"))
     return " ".join(re.findall(r"[^\W_]+", value.casefold()))
+
+
+def sort_name(author):
+    """Sıralama anahtarı: kişi için soyadı, kurum yazarı için adın tamamı."""
+    if "," in author or re.search(r"(?:^|\s)[^\W\d_]\.", author):
+        return surname(author)
+    return normalize(author)
 
 
 def surname(author):
@@ -82,6 +98,8 @@ def _period(value):
     for match in re.finditer(r"\.(?=\s|$)", value):
         prefix = value[:match.start()]
         token = re.search(r"[^\W\d_]+$", prefix)
+        if prefix.count("(") > prefix.count(")") or prefix.count("[") > prefix.count("]"):
+            continue
         if token and (len(token[0]) == 1 or token[0].casefold() in {
             "ark", "al", "yay", "vol", "no", "pp", "ed", "eds", "dr",
         }):
@@ -138,7 +156,7 @@ def _plain(raw):
         ref.doi = (doi[1] if explicit_doi else doi[0]).rstrip(".,;")
         ref.doi_from_url = False
         raw = raw[:doi.start()] + raw[doi.end():]
-    access = ACCESS.search(raw)
+    access = ACCESS.search(raw) or ACCESS_TR.search(raw)
     if access:
         ref.access_date = access[1]
         raw = raw[:access.start()] + raw[access.end():]
@@ -180,6 +198,8 @@ def _plain(raw):
     if year:
         ref.year = int(year[0][:4])
         source = re.sub(rf"(?:[, (]|^){ref.year}[a-z]?(?=\W|$)\)?", "", source)
+    ref.title = TITLE_NOTE.sub("", ref.title)
+    source = SOURCE_LABEL.sub("", source)
     ref.authors = _authors(ref.author_text, ref.style)
     _metadata(ref, source.strip(" .,;"))
     if ref.url and not ref.doi and not ref.volume and not ref.pages:
