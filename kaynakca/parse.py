@@ -115,6 +115,10 @@ def _metadata(ref, source):
         match = re.search(rf"(?:^|[,;])\s*(?:{label})(?=\s|:|\d)\s*:?\s*([^,;]+)", source, re.I)
         if match:
             setattr(ref, name, match[1].strip(" ."))
+    # Kitap bölümü: "İçinde A. Editör (Ed.), Kitap (ss. 112-130)" / "In … (pp. 12–30)".
+    chapter = re.search(r"\((?:ss?|pp?)\.\s*(\d+\s*[-–]\s*\d+)\)", source, re.I)
+    if chapter and not ref.pages:
+        ref.pages = chapter[1]
     compact = re.search(
         r"(?P<separator>,\s*|\s+)(\d+)(?:\s*\(\s*(\d+)\s*\))?\s*[:,]\s*([^,;]+)", source
     ) if not ref.volume else None

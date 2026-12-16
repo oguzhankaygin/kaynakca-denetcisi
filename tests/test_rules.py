@@ -97,6 +97,7 @@ class TurkishApaTests(unittest.TestCase):
         self.assertEqual(refs[2].source, "Ankara: Örnek Yayınları")
         self.assertEqual([refs[3].access_date, refs[4].access_date], ["12.03.2024", "5 Ocak 2024"])
         self.assertEqual([refs[3].source, refs[4].source], ["", ""])
+        self.assertEqual(refs[5].pages, "112-130")
         self.assertEqual(codes(refs), set())
 
     def test_corporate_author_sorted_by_full_name(self):

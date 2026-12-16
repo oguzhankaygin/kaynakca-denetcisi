@@ -102,6 +102,9 @@ function metadata(ref, source) {
     const match = rx(String.raw`(?:^|[,;])${S}*(?:${label})(?=${S}|:|${DIGIT})${S}*:?${S}*([^,;]+)`, "i").exec(source);
     if (match) ref[name] = stripChars(match[1], " .");
   }
+  // Kitap bölümü: "İçinde A. Editör (Ed.), Kitap (ss. 112-130)" / "In … (pp. 12–30)".
+  const chapter = rx(String.raw`\((?:ss?|pp?)\.${S}*(${DIGIT}+${S}*[-–]${S}*${DIGIT}+)\)`, "i").exec(source);
+  if (chapter && !ref.pages) ref.pages = chapter[1];
   const compact = !ref.volume && rx(String.raw`(,${S}*|${S}+)(${DIGIT}+)(?:${S}*\(${S}*(${DIGIT}+)${S}*\))?${S}*[:,]${S}*([^,;]+)`).exec(source);
   if (compact) {
     ref.volume = compact[2];
